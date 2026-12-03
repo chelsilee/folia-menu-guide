@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Folia Dinner Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for floor staff, calm and quick to scan mid-service
+   IDEA the printed Folia menu as the front page, each dish opening into a Wine Atlas style study card
+   PICTURE the menu itself, set like the printed card, every section and dish tappable
+   COLOUR near-black ground, warm ivory ink, sage green accent, amber for out-of-date, red for safety
+   TYPE EB Garamond for names, Jost for everything else (matches the Wine Atlas)
+   LAYOUT laptop: menu in two columns, detail panel slides in at right; phone: one column, detail as full sheet */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f1ea,#111311);--panel:light-dark(#ffffff,#1a1d1a);--panel2:light-dark(#ebe8df,#222622);
+--ink:light-dark(#1b1e1b,#ecebe3);--muted:light-dark(#62665f,#9c9f97);--line:light-dark(#dcd8cc,#2e332e);
+--sage:light-dark(#3d6b4b,#8fb79a);--sagebg:light-dark(#dfeadf,#24352a);--dot:light-dark(#3d6b4b,#3f6b4c);
+--amber:light-dark(#8a5a00,#e8b75a);--amberbg:light-dark(#fbf0d9,#33291a);--red:light-dark(#a3261b,#ff8a7a);--redbg:light-dark(#fbe3df,#3a1f1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left;padding:0}
+.wrap{max-width:1180px;margin:0 auto;padding-block:clamp(22px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.serif{font-family:"EB Garamond",Georgia,serif}
+header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:26px}
+.kick{font-size:13px;color:var(--sage);font-weight:500;letter-spacing:.02em}
+h1{font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:clamp(34px,6vw,50px);line-height:1.05;letter-spacing:-.01em;margin:4px 0 6px}
+.sub{color:var(--muted);font-size:15px}
+.chefs{color:var(--muted);font-size:14px;text-align:right}
+.chefs b{color:var(--ink);font-weight:500;font-family:"EB Garamond",serif;font-size:18px;display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:-8px 0 22px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.pip{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.pip.ok{background:var(--sage)}.pip.check{background:var(--amber)}.pip.missing{background:transparent;border:1.5px solid var(--muted)}
+.menu{columns:2 360px;column-gap:28px}
+.sec{break-inside:avoid;background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:0 0 22px;overflow:hidden}
+.sechead{display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+.sechead:hover,.sechead:focus-visible{background:var(--panel2)}
+.sechead h2{font-family:"EB Garamond",serif;font-weight:500;font-size:26px;margin:0;line-height:1.1}
+.sechead .more{font-size:13px;color:var(--sage);font-weight:500;white-space:nowrap}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;width:100%;padding:12px 18px;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row:hover,.row:focus-visible{background:var(--panel2)}
+.row .pip{align-self:center;margin-top:2px}
+.row .nm{font-family:"EB Garamond",serif;font-size:20px;line-height:1.2}
+.row .pr{font-size:14px;color:var(--muted);white-space:nowrap}
+.row .ln{grid-column:2/4;font-size:14px;color:var(--muted);line-height:1.4}
+.raw{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:2px;font-family:Jost,sans-serif}
+.foot{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
+/* section view */
+.back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--sage);font-weight:500;padding:8px 0;margin-bottom:6px}
+.tabs-sec{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 0 22px;scrollbar-width:none}
+.tabs-sec button{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--muted);background:var(--panel)}
+.tabs-sec button[aria-current=true]{background:var(--sagebg);border-color:var(--sage);color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-height:132px}
+.card:hover,.card:focus-visible{border-color:var(--sage)}
+.card .lab{font-size:12px;font-weight:600;color:var(--sage);letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px}
+.card .nm{font-family:"EB Garamond",serif;font-size:23px;line-height:1.15}
+.card .ln{font-size:14px;color:var(--muted);line-height:1.4}
+.st{font-size:12px;font-weight:500;border-radius:999px;padding:1px 8px;text-transform:none;letter-spacing:0;white-space:nowrap}
+.st.check{background:var(--amberbg);color:var(--amber)}.st.missing{background:var(--panel2);color:var(--muted)}.st.safety{background:var(--redbg);color:var(--red)}
+/* detail panel */
+.scrim{position:fixed;inset:0;background:rgb(0 0 0 / .45);z-index:20}
+.panel{position:fixed;z-index:21;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgb(0 0 0 / .35)}
+@media(min-width:900px){.panel{top:max(20px,env(safe-area-inset-top,0px));right:max(20px,env(safe-area-inset-right,0px));bottom:20px;width:440px;border-radius:18px}}
+@media(max-width:899px){.panel{left:0;right:0;bottom:0;top:max(48px,env(safe-area-inset-top,0px));border-radius:18px 18px 0 0;border-bottom:0}}
+.phead{padding:22px 22px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.phead h3{font-family:"EB Garamond",serif;font-weight:500;font-size:30px;line-height:1.08;margin:0}
+.x{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:var(--muted)}
+.x:hover{background:var(--panel2)}
+.meta{grid-column:1/3;color:var(--muted);font-size:14px}
+.mline{grid-column:1/3;font-size:15px;color:var(--ink);opacity:.85;margin-top:4px;line-height:1.45}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel2);border-radius:999px;padding:4px;margin:16px 22px 0}
+.seg button{text-align:center;padding:8px 4px;border-radius:999px;font-size:14px;color:var(--muted);font-weight:500}
+.seg button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.pbody{overflow-y:auto;padding:18px 22px calc(24px + env(safe-area-inset-bottom,0px));flex:1}
+.h{font-size:12px;font-weight:600;color:var(--sage);letter-spacing:.08em;text-transform:uppercase;margin:18px 0 8px}
+.h:first-child{margin-top:0}
+.quote{font-family:"EB Garamond",serif;font-size:22px;line-height:1.35;margin:0;padding:14px 16px;border-left:3px solid var(--sage);background:var(--panel2);border-radius:0 10px 10px 0}
+.empty{color:var(--muted);font-size:15px;padding:14px 16px;border:1px dashed var(--line);border-radius:10px}
+ol.facts{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:f}
+ol.facts li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;counter-increment:f;font-size:15px;line-height:1.45}
+ol.facts li::before{content:counter(f);width:22px;height:22px;border-radius:50%;background:var(--dot);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;margin-top:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:14px;background:var(--bg)}
+.chip.add{border-color:var(--red);color:var(--red)}
+.note{font-size:14px;border-radius:10px;padding:10px 12px;margin:0 0 14px;line-height:1.45}
+.note.check{background:var(--amberbg);color:var(--amber)}.note.safety{background:var(--redbg);color:var(--red);font-weight:500}
+.prep{margin-bottom:12px}.prep b{font-weight:500;display:block;font-size:14px;margin-bottom:4px}
+.pnav{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.pnav button{font-size:14px;color:var(--sage);padding:8px 6px;font-weight:500;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pnav button:disabled{opacity:.3;cursor:default}
+@media(max-width:600px){.chefs{text-align:left}.row .nm{font-size:19px}}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="app"></div>
+<div id="layer"></div>
+
+<script>
+{
+const MENU={title:"Folia Dinner",date:"Dec 2, 2026",price:"Three courses · 85",chefs:"Chef Reed Palmer & Chef Eric Kim",pastry:"Chef Bhavana Rao"};
+const S=[
+{id:"snacks",t:"Snacks",d:[
+ {n:"Hog Island Oysters (6 pc)",p:"28",raw:1,l:"chilled — pink lady mignonette, granny smith apples, bay leaf · grilled — pickled cumin fennel butter, scallion, lemon",s:"check",
+  say:"Sweetwater oysters from Hog Island Oyster Co., pink lady mignonette, granny smith apple, powdered bay leaf",
+  ing:[["Chilled","Sweetwater oysters (Hog Island Oyster Co.); mignonette: champagne vinegar, granny smith apple; powdered bay leaf (dehydrated)"],["Grilled","Pickled cumin fennel butter, scallion, lemon"]],
+  alg:[["Chilled",["shellfish","allium"]],["Grilled",["shellfish","allium","nightshade","soy","gluten","dairy"]]],
+  warn:"The matrix lists grilled allergens two different ways. The other version says nightshade, allium, beef and sumac/cashew family (nut). Check with the kitchen before answering."},
+ {n:"Prosciutto",p:"22",l:"crisp lavash",s:"check",say:"Sliced spicy coppa, crisp lavash",ing:"Coppa; lavash cracker",alg:["gluten","pork","nitrite"],
+  warn:"This write-up is still for the spicy coppa that used to be here. Confirm the details for prosciutto."},
+ {n:"Fried Brussels Sprouts",p:"10",l:"nduja, almond, pickled fresno, whipped honeycomb, delfino cilantro",s:"ok",
+  ing:"Brussels sprouts, nduja, almond, fresno peppers, vinegar, fish sauce, sherry, shallots, honeycomb, parsley, cilantro",
+  alg:["brassica","nuts (almond)","pork","allium","fin fish","cooked alcohol","honey","nightshade"],facts:["Fried in the shared fryer, so there's gluten cross-contact."]},
+ {n:"Ahi Tuna Crisp",p:"18",raw:1,l:"calabrian chili, olive, mustard greens, coppa, oregano",s:"check",say:"Diced raw ahi and seasoned ricotta on a rye cracker",
+  ing:"Ahi tuna (raw); dark rye cracker; seasoned ricotta; tomato aioli; pickled bird's beak peppers and perilla leaves, basil",
+  alg:["gluten","egg","allium","fin fish","nightshade","dairy","soy"],add:["pork (coppa)"],
+  warn:"This write-up describes the old version. The menu now has coppa, olive and mustard greens, so allergens may have changed."},
+ {n:"Artisanal Cheeses",p:"32",l:"four selections, crisp lavash, sonoma honey",s:"ok",say:"Four selections, crisp lavash, Sonoma honey",
+  ing:"Cheese (four selections); honeycomb; lavash crackers",alg:["dairy","gluten"]}
+]},
+{id:"first-course",t:"First Course",d:[
+ {n:"Mushroom",l:"maitake, porcini, black truffle, cured yolk",s:"missing"},
+ {n:"Grilled Chicory Salad",l:"melted onion, citrus, jowl",s:"missing"},
+ {n:"Grilled Shrimp",l:"aioli, delfino, lemon",s:"missing",add:["shellfish (shrimp)"]},
+ {n:"Mussel Radiatore",l:"salt spring mussels, spicy peanut curry, fried potato",s:"ok",
+  ing:"Salt Spring mussels, spicy peanut curry, fried potato",alg:["shellfish","nuts (peanut)","fin fish","allium","nightshade"],facts:["Can be made gluten free."]},
+ {n:"Campanelle Beef Ragu",l:"braised beef, cacio e pepe cream",s:"ok",say:"Braised beef in a cacio e pepe cream",
+  ing:"Semolina, egg, turmeric, sambal, carrot, onion, celery, red pepper, beef fat, beef tongue, ketchup, red wine, olive oil, pecorino, cream, black pepper",
+  alg:["dairy","gluten","egg","allium","beef","nightshade"],facts:["Can be made gluten free."]}
+]},
+{id:"main-course",t:"Main Course",d:[
+ {n:"Honey Roasted Duck Breast",l:"meyer lemon, muhammara",s:"check",
+  ing:"Written up as squab: maltose, red wine vinegar, white wine; meyer lemon; kumquats; red endive. Muhammara: charred pepper, walnut, garlic confit, pomegranate molasses, sherry vinegar, olive oil, white pepper, liquid shio koji",
+  alg:["poultry","tree nuts (walnut)","allium","nightshade","citrus","soy"],
+  warn:"This write-up is still for the squab that used to be here. The garnish and muhammara probably carry over. Confirm the duck."},
+ {n:"Mary's Chicken",l:"badger flame beets, bodega red potato chips",s:"check",
+  ing:"Older version: chicken, chicken jus, cabbage, freekeh, short grain rice, onion, garlic, matsutake",
+  alg:["allium","gluten"],facts:["The older version could be made gluten free, but the chef didn't recommend it."],
+  warn:"This write-up is for the old garnish (stuffed cabbage, rice broth, matsutake). The new one has beets and potato chips. Confirm the allergens."},
+ {n:"Black Cod",l:"dungeness crab stuffed onion, dirty rice, bacon",s:"check",safety:1,
+  alg:["fin fish","pork","allium"],add:["shellfish (dungeness crab)"],
+  warn:"Contains Dungeness crab, which is SHELLFISH. The matrix allergens don't list it yet. Ingredients aren't written up."},
+ {n:"Lamb Saddle",l:"ricotta caramelle pasta, kohlrabi, mint",s:"missing"},
+ {n:"Filet Mignon",l:"bay scallop, bay leaf, B&B brown butter sauce, garleek",s:"missing",add:["shellfish (bay scallop)"]},
+ {n:"Heirloom Cauliflower",l:"spiced pepitas, crispy shallot, honey nut squash",s:"ok",
+  ing:"Spiced pepitas, crispy shallot, honey nut squash",alg:["gluten","nightshade","allium","soy"],facts:["The gluten can be left out."]}
+]},
+{id:"for-two",t:"For Two",d:[
+ {n:"Painted Hills Porterhouse",p:"+39 supplement",l:"steak fries, béarnaise, roasted garlic",s:"check",say:"Oak-charred over live fire, basted, sea salt",
+  ing:"Porterhouse steak; chicken jus; dill pollen; lemon",alg:["beef","dairy (butter)","soy (chicken jus)"],facts:["Silverware: large fork, steak knife."],
+  warn:"The menu now includes steak fries and béarnaise, which probably means egg and fryer gluten cross-contact. Confirm with the kitchen."},
+ {n:"Tuna Lyonnaise",l:"smoked aioli, frisée, habanada, lardons",s:"ok",
+  ing:"Smoked aioli, frisée, habanada, lardons, chicory",alg:["egg (raw yolk)","pork","allium","gluten","nightshade"],
+  facts:["The aioli is made with raw, unpasteurized egg yolks, so it's not for pregnant guests.","Pork is in the lardons and the croutons.","Can be made gluten free without the aioli and croutons.","The habanada (nightshade) can be left off."]},
+ {n:"Raviole du Dauphiné",p:"+32 supplement",l:"ricotta, spiny lobster, bisque",s:"ok",say:"Raviole du Dauphiné",
+  ing:"Ricotta, spiny lobster, bisque, mushroom powder",alg:["shellfish","dairy","gluten","allium","nightshade","mushroom"],facts:["There's mushroom powder in the sauce."]}
+]},
+{id:"sides",t:"Sides",d:[
+ {n:"Fries & Aioli",p:"8",l:"dijonnaise",s:"ok",say:"Dijonnaise",alg:["egg (aioli)","mustard","nightshade","allium","gluten"],facts:["Shared fryer, so not safe for celiac guests."]},
+ {n:"Folia Lettuces",p:"8",l:"herbs, dijon vinaigrette",s:"check",say:"Herbs, dijon vinaigrette",ing:"Lettuce; meyer lemon vinaigrette; Haas avocado mousse",alg:["dairy","egg","allium"],
+  warn:"The ingredients say meyer lemon vinaigrette but the menu says dijon, so mustard may be missing."}
+]},
+{id:"dessert",t:"Dessert",d:[
+ {n:"Banana Tarte Tatin",l:"almond pecan maple butter & buttermilk ice cream",s:"ok",
+  say:"Banana tarte tatin with almond crumble, buttermilk ice cream, almond pecan maple butter, banana caramel drizzle",
+  ing:"Puff pastry, toasted almonds and pecans, maple syrup; ice cream with egg yolk, buttermilk, cream cheese, cream",alg:["dairy","gluten","egg","nuts (almond, pecan)"]},
+ {n:"Seasonal Panna Cotta",l:"spruce honey, citrus gelée & fire roasted citrus",s:"missing"},
+ {n:"Leche Flan",l:"saffron caramel, double cream",s:"missing"},
+ {n:"Folia Jaffa Mousse",l:"dark chocolate, citrus",s:"missing"}
+]}];
+
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const app=document.getElementById("app"),layer=document.getElementById("layer");
+let open=null,tab=0,lastFocus=null;
+const stLabel=d=>d.safety?["safety","Safety check"]:d.s==="check"?["check","Out of date"]:d.s==="missing"?["missing","Not written up"]:null;
+
+function home(){
+ app.innerHTML=`<header class="top"><div><div class="kick">Appellation Healdsburg · staff guide</div><h1>${esc(MENU.title)}</h1><div class="sub">${esc(MENU.price)} · menu of ${esc(MENU.date)}</div></div>
+ <div class="chefs"><b>${esc(MENU.chefs)}</b>Pastry: ${esc(MENU.pastry)}</div></header>
+ <div class="legend"><span><i class="pip ok"></i>Written up</span><span><i class="pip check"></i>Write-up out of date</span><span><i class="pip missing"></i>Not written up yet</span></div>
+ <div class="menu">${S.map((s,si)=>`<section class="sec"><button class="sechead" data-sec="${s.id}"><h2>${esc(s.t)}</h2><span class="more">${s.d.length} dishes ›</span></button>
+ ${s.d.map((d,di)=>`<button class="row" data-d="${si}-${di}"><i class="pip ${d.s}"></i><span class="nm">${esc(d.n.toLowerCase())}${d.raw?'<span class="raw">raw</span>':''}</span><span class="pr">${esc(d.p||"")}</span><span class="ln">${esc(d.l)}</span></button>`).join("")}</section>`).join("")}</div>
+ <p class="foot">Menu from foliabarandkitchen.com (Folia Dinner 12.02.26). Spiels, ingredients and allergens from the Shift Menu Matrix as of Dec 3, 2026. If a guest has an allergy, always confirm with the kitchen.</p>`;
+}
+function section(si){
+ const s=S[si];
+ app.innerHTML=`<button class="back" data-home>← Full menu</button>
+ <h1>${esc(s.t)}</h1><div class="sub" style="margin-bottom:16px">${esc(MENU.title)} · ${s.d.length} dishes</div>
+ <nav class="tabs-sec">${S.map((x,i)=>`<button data-sec="${x.id}" aria-current="${i===si}">${esc(x.t)}</button>`).join("")}</nav>
+ <div class="cards">${s.d.map((d,di)=>{const st=stLabel(d);return `<button class="card" data-d="${si}-${di}"><span class="lab"><span>${esc(s.t)}${d.p?" · "+esc(d.p):""}</span>${st?`<span class="st ${st[0]}">${st[1]}</span>`:""}</span><span class="nm">${esc(d.n)}${d.raw?'<span class="raw">raw</span>':''}</span><span class="ln">${esc(d.l)}</span></button>`}).join("")}</div>`;
+ const cur=app.querySelector('.tabs-sec [aria-current=true]');cur&&cur.scrollIntoView({block:"nearest",inline:"center"});
+}
+function route(){
+ const h=location.hash.slice(1),si=S.findIndex(s=>s.id===h);
+ si>=0?section(si):home();window.scrollTo(0,0);
+}
+const chips=(a,add)=>`<div class="chips">${(a||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}${(add||[]).map(x=>`<span class="chip add">${esc(x)} · from menu</span>`).join("")}</div>`;
+function body(d){
+ const miss='<div class="empty">Not written up yet. Check with the kitchen before answering questions about this dish.</div>';
+ if(tab===0){
+  return d.say?`<div class="h">Say it at the table</div><p class="quote">“${esc(d.say)}”</p>`:`<div class="h">Say it at the table</div>${d.s==="missing"?miss:'<div class="empty">No spiel written yet. Use the menu line for now.</div>'}<div class="h">On the menu</div><p class="quote">${esc(d.l)}</p>`;
+ }
+ if(tab===1){
+  if(!d.ing)return `<div class="h">Ingredients in full</div>${miss}`;
+  if(Array.isArray(d.ing))return `<div class="h">Ingredients in full</div>${d.ing.map(([k,v])=>`<div class="prep"><b>${esc(k)}</b>${esc(v)}</div>`).join("")}`;
+  return `<div class="h">Ingredients in full</div><p style="margin:0">${esc(d.ing)}</p>`;
+ }
+ let h=`<div class="h">Contains</div>`;
+ if(!d.alg&&!d.add)h+=miss;
+ else if(d.alg&&Array.isArray(d.alg[0]))h+=d.alg.map(([k,a])=>`<div class="prep"><b>${esc(k)}</b>${chips(a)}</div>`).join("");
+ else h+=chips(d.alg,d.add);
+ if(d.add&&!d.alg)h+=`<div class="empty" style="margin-top:10px">The full allergen list isn't written up yet.</div>`;
+ if(d.facts)h+=`<div class="h">Good to know</div><ol class="facts">${d.facts.map(f=>`<li><span>${esc(f)}</span></li>`).join("")}</ol>`;
+ if(d.raw)h+=`<div class="h">Raw</div><ol class="facts"><li><span>Served raw or undercooked (marked * on the menu).</span></li></ol>`;
+ return h;
+}
+function panel(){
+ if(!open){layer.innerHTML="";document.body.style.overflow="";lastFocus&&lastFocus.focus();return}
+ const [si,di]=open,s=S[si],d=s.d[di],st=stLabel(d);
+ const prev=s.d[di-1],next=s.d[di+1];
+ layer.innerHTML=`<div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="pt">
+ <div class="phead"><h3 id="pt">${esc(d.n)}</h3><button class="x" data-close aria-label="Close">×</button>
+ <div class="meta">${esc(s.t)}${d.p?" · "+esc(d.p):""}${st?` · <span class="st ${st[0]}">${st[1]}</span>`:""}</div>
+ <div class="mline">${esc(d.l)}</div></div>
+ <div class="seg" role="tablist">${["Say it","Ingredients","Allergens"].map((t,i)=>`<button role="tab" data-tab="${i}" aria-selected="${i===tab}">${t}</button>`).join("")}</div>
+ <div class="pbody">${d.warn?`<p class="note ${d.safety?"safety":"check"}">${esc(d.warn)}</p>`:""}${body(d)}</div>
+ <div class="pnav"><button data-step="-1" ${prev?"":"disabled"}>‹ ${esc(prev?prev.n:"")}</button><button data-step="1" ${next?"":"disabled"}>${esc(next?next.n:"")} ›</button></div></div>`;
+ document.body.style.overflow="hidden";
+ layer.querySelector(".x").focus({preventScroll:true});
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-sec],[data-d],[data-home],[data-close],[data-tab],[data-step]");if(!t)return;
+ if(t.dataset.sec){location.hash=t.dataset.sec;return}
+ if(t.hasAttribute("data-home")){location.hash="";return}
+ if(t.dataset.d){lastFocus=t;open=t.dataset.d.split("-").map(Number);tab=0;panel();return}
+ if(t.hasAttribute("data-close")){open=null;panel();return}
+ if(t.dataset.tab){tab=+t.dataset.tab;panel();layer.querySelector(`[data-tab="${tab}"]`).focus();return}
+ if(t.dataset.step){open=[open[0],open[1]+ +t.dataset.step];panel();return}
+});
+document.addEventListener("keydown",e=>{
+ if(!open)return;
+ if(e.key==="Escape"){open=null;panel()}
+ else if(e.key==="ArrowRight"&&S[open[0]].d[open[1]+1]){open=[open[0],open[1]+1];panel()}
+ else if(e.key==="ArrowLeft"&&open[1]>0){open=[open[0],open[1]-1];panel()}
+});
+window.addEventListener("hashchange",()=>{open=null;panel();route()});
+route();
+}
+</script>
+</body>
+</html>
