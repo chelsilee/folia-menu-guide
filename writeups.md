@@ -1,0 +1,175 @@
+# Folia dinner write-ups
+#
+# This is the only file to edit. The guide builds allergens from the ingredients below.
+# One block per dish, starting with "## " and the dish name exactly as it reads on the menu.
+#
+#   say:    what the server says at the table
+#   menu:   the menu description this write-up was written for (one line each).
+#           When the published menu changes, the guide flags the dish automatically.
+#   - ...   one ingredient per line. Add (can omit) or (can't omit) when the kitchen has confirmed it.
+#           Add [allergen, allergen] for anything the ingredient name doesn't make obvious.
+#   ### ... splits ingredients into preparations (e.g. chilled / grilled)
+#   also:   allergens that don't come from one ingredient, e.g. also: gluten (shared fryer) (can't omit)
+#   note:   anything else staff should know
+#   check:  a reminder for the kitchen; shows the dish as out of date until removed
+#
+# Source: Shift Menu Matrix, Dec 3 2026. Dishes with no block here show as "Not written up yet".
+
+## hog island oysters (6 pc)
+say: Sweetwater oysters from Hog Island Oyster Co., pink lady mignonette, granny smith apple, powdered bay leaf
+menu: chilled — pink lady mignonette, granny smith apples, bay leaf
+menu: grilled — pickled cumin fennel butter, scallion, lemon
+### chilled
+- sweetwater oysters (Hog Island Oyster Co.)
+- mignonette: champagne vinegar, granny smith apple
+- powdered bay leaf
+also: allium
+### grilled
+- oysters
+- pickled cumin fennel butter
+- scallion
+- lemon
+also: nightshade, soy, gluten
+check: The matrix lists grilled allergens two ways. The other version is nightshade, allium, beef and sumac/cashew family (nut). Confirm with the kitchen.
+
+## fried brussels sprouts
+menu: nduja, almond, pickled fresno, whipped honeycomb, delfino cilantro
+- brussels sprouts
+- nduja
+- almond
+- fresno peppers
+- vinegar
+- fish sauce
+- sherry
+- shallots
+- honeycomb
+- parsley
+- cilantro
+also: brassica, gluten (shared fryer, cross-contact) (can't omit)
+
+## ahi tuna crisp
+say: Diced raw ahi and seasoned ricotta on a rye cracker
+menu: cracker, tomato, biquiño pepper, perilla, ricotta
+- ahi tuna (raw)
+- dark rye cracker
+- seasoned ricotta
+- tomato aioli
+- pickled bird's beak peppers
+- perilla leaves
+- basil
+also: allium, soy
+note: The kitchen notes a +39 caviar supplement.
+
+## artisanal cheeses
+say: Four selections, crisp lavash, Sonoma honey
+menu: four selections, crisp lavash, sonoma honey
+- cheese (four selections)
+- honeycomb
+- lavash crackers
+
+## mussel radiatore
+menu: salt spring mussels, spicy peanut curry, fried potato
+- salt spring mussels
+- spicy peanut curry
+- fried potato
+also: allium, fish
+note: Can be made gluten free.
+
+## campanelle beef ragu
+say: Braised beef in a cacio e pepe cream
+menu: braised beef, cacio e pepe cream
+- semolina (in the pasta) (can omit)
+- egg (in the pasta)
+- turmeric (in the pasta)
+- ragu: sambal, carrot, onion, celery, red pepper, beef fat, beef tongue, ketchup, red wine, olive oil
+- cacio e pepe cream: pecorino, cream, black pepper
+note: Can be made gluten free (the pasta is swapped).
+
+## honey roasted duck breast
+menu: meyer lemon, muhammara
+- duck breast [poultry]
+- meyer lemon
+- kumquats
+- red endive
+- muhammara: charred pepper, walnut, garlic confit, pomegranate molasses, sherry vinegar, olive oil, white pepper, liquid shio koji
+check: This was written up for the roast squab that used to be here. The garnish and muhammara probably carry over; confirm the duck.
+
+## mary's chicken
+menu: garleek stuffed cabbage, poached chicken, rice broth, matsutake
+- chicken
+- chicken jus
+- cabbage
+- freekeh (can omit)
+- short grain rice
+- onion
+- garlic
+- matsutake
+note: The chef doesn't recommend making it gluten free, but it can be done.
+
+## black cod
+menu: sea island rice peas, bacon marmalade, swiss chard
+also: fish, pork, allium
+note: Ingredients haven't been written up.
+
+## heirloom cauliflower
+menu: spiced pepitas, crispy shallot, honey nut squash
+- spiced pepitas
+- crispy shallot
+- honey nut squash
+also: gluten (can omit), nightshade, soy
+
+## painted hills porterhouse
+say: Oak-charred over live fire, basted, sea salt
+menu: oak-charred, basted, sea salt
+- porterhouse steak
+- butter (basting)
+- chicken jus
+- dill pollen
+- lemon
+also: soy (in the chicken jus)
+note: Silverware: large fork, steak knife.
+
+## tuna lyonnaise
+menu: smoked aioli, frisée, habanada, lardons
+- smoked aioli (can omit) [gluten]
+- frisée
+- chicory
+- habanada (can omit)
+- lardons
+- croutons [pork] (can omit)
+also: allium
+note: The aioli is made with raw, unpasteurized egg yolks, so it's not for pregnant guests.
+
+## raviole du dauphiné
+say: Raviole du Dauphiné
+menu: ricotta, spiny lobster, bisque
+- raviole pasta
+- ricotta
+- spiny lobster
+- bisque
+- mushroom powder (in the sauce)
+also: nightshade, allium
+
+## fries & aioli
+say: Dijonnaise
+menu: dijonnaise
+- fries
+- dijonnaise
+also: allium, gluten (shared fryer, not for celiac guests) (can't omit)
+
+## folia lettuces
+say: Herbs, dijon vinaigrette
+menu: herbs, dijon vinaigrette
+- lettuce
+- meyer lemon vinaigrette
+- Haas avocado mousse
+also: dairy, egg, allium
+check: The ingredients say meyer lemon vinaigrette but the menu says dijon vinaigrette.
+
+## banana tarte tatin
+say: Banana tarte tatin with almond crumble, buttermilk ice cream, almond pecan maple butter, banana caramel drizzle
+menu: almond pecan maple butter & buttermilk ice cream
+- puff pastry
+- toasted almonds and pecans
+- maple syrup
+- buttermilk ice cream: egg yolk, buttermilk, cream cheese, cream
