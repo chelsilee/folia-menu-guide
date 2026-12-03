@@ -1,0 +1,294 @@
+{
+ "source": "https://ohbz.com/design/350066e8-0825-462e-b390-770efda9d4d5?embed=true",
+ "title": "FOLIA DINNER 12.03.26",
+ "chefs": [
+  "chef reed palmer — chef eric kim",
+  "chef bhavana rao"
+ ],
+ "footer": "three courses | 85",
+ "sections": [
+  {
+   "title": "snacks",
+   "dishes": [
+    {
+     "name": "hog island oysters (6 pc)",
+     "price": "28 *",
+     "lines": [
+      "chilled — pink lady mignonette, granny smith apples, bay leaf",
+      "grilled — pickled cumin fennel butter, scallion, lemon"
+     ]
+    },
+    {
+     "name": "prosciutto",
+     "price": "22",
+     "lines": [
+      "crisp lavash"
+     ]
+    },
+    {
+     "name": "fried brussels sprouts",
+     "price": "10",
+     "lines": [
+      "nduja, almond, pickled fresno, whipped honeycomb, delfino cilantro"
+     ]
+    },
+    {
+     "name": "ahi tuna crisp",
+     "price": "18 *",
+     "lines": [
+      "calabrian chili, olive, mustard greens, coppa, oregano"
+     ]
+    },
+    {
+     "name": "artisanal cheeses",
+     "price": "32",
+     "lines": [
+      "four selections, crisp lavash, sonoma honey"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "first course",
+   "dishes": [
+    {
+     "name": "mushroom",
+     "price": "",
+     "lines": [
+      "maitake, porcini, black truffle, cured yolk"
+     ]
+    },
+    {
+     "name": "grilled chicory salad",
+     "price": "",
+     "lines": [
+      "melted onion, citrus, jowl"
+     ]
+    },
+    {
+     "name": "grilled shrimp",
+     "price": "",
+     "lines": [
+      "aioli, delfino, lemon"
+     ]
+    },
+    {
+     "name": "mussel radiatore",
+     "price": "",
+     "lines": [
+      "salt spring mussels, spicy peanut curry, fried potato"
+     ]
+    },
+    {
+     "name": "campanelle beef ragu",
+     "price": "",
+     "lines": [
+      "braised beef, cacio e pepe cream"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "main course",
+   "dishes": [
+    {
+     "name": "honey roasted duck breast",
+     "price": "",
+     "lines": [
+      "meyer lemon, muhammara"
+     ]
+    },
+    {
+     "name": "mary's chicken",
+     "price": "",
+     "lines": [
+      "badger flame beets, bodega red potato chips"
+     ]
+    },
+    {
+     "name": "black cod",
+     "price": "",
+     "lines": [
+      "dungeness crab stuffed onion, dirty rice, bacon"
+     ]
+    },
+    {
+     "name": "lamb saddle",
+     "price": "",
+     "lines": [
+      "ricotta caramelle pasta, kohlrabi, mint"
+     ]
+    },
+    {
+     "name": "filet mignon",
+     "price": "",
+     "lines": [
+      "bay scallop, bay leaf, B&B brown butter sauce, garleek"
+     ]
+    },
+    {
+     "name": "heirloom cauliflower",
+     "price": "",
+     "lines": [
+      "spiced pepitas, crispy shallot, honey nut squash"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "for two",
+   "dishes": [
+    {
+     "name": "painted hills porterhouse",
+     "price": "+39 supplement",
+     "lines": [
+      "steak fries, béarnaise, roasted garlic"
+     ]
+    },
+    {
+     "name": "tuna lyonnaise",
+     "price": "",
+     "lines": [
+      "smoked aioli, frisée, habanada, lardons"
+     ]
+    },
+    {
+     "name": "raviole du dauphiné",
+     "price": "+32 SUPPLEMENT",
+     "lines": [
+      "ricotta, spiny lobster, bisque"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "sides",
+   "dishes": [
+    {
+     "name": "fries & aioli",
+     "price": "8",
+     "lines": [
+      "dijonnaise"
+     ]
+    },
+    {
+     "name": "folia lettuces",
+     "price": "8",
+     "lines": [
+      "herbs, dijon vinaigrette"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "dessert",
+   "dishes": [
+    {
+     "name": "banana tarte tatin",
+     "price": "",
+     "lines": [
+      "almond pecan maple butter & buttermilk ice cream"
+     ]
+    },
+    {
+     "name": "seasonal panna cotta",
+     "price": "",
+     "lines": [
+      "spruce honey, citrus gelée & fire roasted citrus"
+     ]
+    },
+    {
+     "name": "leche flan",
+     "price": "",
+     "lines": [
+      "saffron caramel, double cream"
+     ]
+    },
+    {
+     "name": "folia jaffa mousse",
+     "price": "",
+     "lines": [
+      "dark chocolate, citrus"
+     ]
+    }
+   ]
+  }
+ ],
+ "farms": [
+  {
+   "name": "palmer estate",
+   "lines": [
+    "dry creek valley · estate tomatoes"
+   ]
+  },
+  {
+   "name": "sonoma county bee company",
+   "lines": [
+    "dry creek valley · raw local honey"
+   ]
+  },
+  {
+   "name": "singlethread farms",
+   "lines": [
+    "dry creek valley · vegetables, herbs, flowers & eggs"
+   ]
+  },
+  {
+   "name": "front porch farm",
+   "lines": [
+    "healdsburg · organic vegetables, fruit, heritage grains & olive oil"
+   ]
+  },
+  {
+   "name": "journeyman meat co.",
+   "lines": [
+    "healdsburg · salumi & sausages"
+   ]
+  },
+  {
+   "name": "bellwether farms",
+   "lines": [
+    "valley ford road, petaluma · farmstead sheep & cow's milk cheeses"
+   ]
+  },
+  {
+   "name": "feed sonoma",
+   "lines": [
+    "penngrove · a farmer-owned hub for sixty north bay farms"
+   ]
+  },
+  {
+   "name": "liberty duck",
+   "lines": [
+    "west petaluma · pekin duck"
+   ]
+  },
+  {
+   "name": "38 north poultry",
+   "lines": [
+    "petaluma · chicken & pekin duck from petaluma growers"
+   ]
+  },
+  {
+   "name": "mary's chicken",
+   "lines": [
+    "petaluma · free-range chicken"
+   ]
+  },
+  {
+   "name": "central milling",
+   "lines": [
+    "petaluma · organic flour"
+   ]
+  },
+  {
+   "name": "hog island oyster co.",
+   "lines": [
+    "tomales bay, marshall · tomales bay oysters"
+   ]
+  }
+ ],
+ "mapSource": "https://timber.mhmcdn.com/public/member/1347664/foliadinnerbackmaponly1028bleed-EcqrCR-8OYeDkOUCaaX.png",
+ "checkedAt": "2026-12-03T23:50:04.838Z",
+ "changedAt": "2026-12-03T23:50:04.838Z"
+}
