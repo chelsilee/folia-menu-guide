@@ -78,12 +78,12 @@ note: Can be made gluten free.
 ## campanelle beef ragu
 say: Braised beef in a cacio e pepe cream
 menu: braised beef, cacio e pepe cream
-- semolina (in the pasta) (can omit)
-- egg (in the pasta)
-- turmeric (in the pasta)
+- semolina (can omit)
+- egg
+- turmeric
 - ragu: sambal, carrot, onion, celery, red pepper, beef fat, beef tongue, ketchup, red wine, olive oil
 - cacio e pepe cream: pecorino, cream, black pepper
-note: Can be made gluten free (the pasta is swapped).
+note: The pasta dough is semolina, egg and turmeric. It can be made gluten free (the pasta is swapped).
 
 ## honey roasted duck breast
 menu: meyer lemon, muhammara
