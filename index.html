@@ -112,6 +112,39 @@ ol.facts li::before{content:counter(f);width:22px;height:22px;border-radius:50%;
 .pnav{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
 .pnav button{font-size:14px;color:var(--sage);padding:8px 6px;font-weight:500;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pnav button:disabled{opacity:.3;cursor:default}
+/* manager mode */
+.hint.mgr{background:var(--sagebg);color:var(--ink);padding:10px 14px;border-radius:12px}
+.hint.mgr button{color:var(--sage);font-weight:600}
+.mgrmsg{max-width:680px;margin:-4px auto 12px;font-size:14px;color:var(--sage)}
+.edbtn{font-size:14px;font-weight:600;color:#fff;background:var(--sage);border-radius:999px;padding:6px 14px;align-self:center}
+.phead.ed{grid-template-columns:minmax(0,1fr) auto auto}
+.phead.ed .meta,.phead.ed .mline{grid-column:1/4}
+.ed label.fl{display:block;font-size:14px;font-weight:500;margin:0 0 14px}
+.ed textarea,.ed input[type=text],.ed input:not([type]),.ed input[type=password],.ed select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;margin-top:6px}
+.ed textarea{resize:vertical;line-height:1.4}
+.grpbox{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 12px}
+.grpbox .g-name{margin:0 0 10px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) 112px 36px;gap:6px;align-items:center;margin-bottom:8px}
+.row2 .r-extra{grid-column:1/3;margin-top:0;font-size:14px}
+.row2 input,.row2 select{margin-top:0!important}
+.row2 select{padding:8px 6px;font-size:14px}
+.r-del{width:36px;height:36px;border-radius:50%;color:var(--muted);font-size:20px;display:grid;place-items:center}
+.r-del:hover{background:var(--panel2)}
+.row2[data-kind=i]{padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.sub2{font-size:13px;color:var(--muted);margin:12px 0 6px}
+.lnk{color:var(--sage);font-weight:500;font-size:14px;padding:6px 0}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:4px 0 16px}
+.ck input{width:20px;height:20px;margin-top:2px;flex:none}
+.edbar{display:flex;gap:10px;justify-content:flex-end;position:sticky;bottom:-24px;background:var(--panel);padding:12px 0}
+.btn{background:var(--sage);color:#fff;font-weight:600;border-radius:999px;padding:10px 22px}
+.btn2{border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:500}
+.btn:disabled{opacity:.5}
+.emsg{font-size:14px;margin:6px 0 0}.emsg.err{color:var(--red)}.emsg.ok{color:var(--sage)}
+.prev .alg li{padding-bottom:6px}
+.modal{position:fixed;z-index:31;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 10px 40px rgb(0 0 0 / .35)}
+.modal h3{font-family:"EB Garamond",serif;font-weight:500;font-size:26px;margin:0 0 8px}
+.modal p,.modal li{font-size:14px;line-height:1.45;color:var(--muted)}
+.modal ol{padding-left:18px;margin:8px 0 14px}
 </style>
 </head>
 <body>
@@ -123,6 +156,12 @@ const REPO="chelsilee/folia-menu-guide";
 const SYNC_URL="https://github.com/"+REPO+"/actions/workflows/sync.yml";
 const LOGO="data:image/png;base64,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";
 const ORDER=["snacks","first course","main course","for two","sides","dessert"];
+const MANAGER=new URLSearchParams(location.search).has("manager");
+const API="https://api.github.com/repos/"+REPO;
+const KEYNAME="folia-guide-manager-key";
+const getKey=()=>{try{return localStorage.getItem(KEYNAME)||""}catch(e){return""}};
+const setKey=v=>{try{v?localStorage.setItem(KEYNAME,v):localStorage.removeItem(KEYNAME);return true}catch(e){return false}};
+let EDITING=false,SYNCMSG="",HEADER="";
 
 /* ---------- allergen rules: ingredient words -> allergen ---------- */
 const RULES=[
@@ -207,7 +246,11 @@ function prepare(){
 /* ---------- views ---------- */
 const stLabel=d=>d.safety?["safety","Safety check"]:d.status==="check"?["check","Out of date"]:d.status==="missing"?["missing","Not written up"]:null;
 const fmt=iso=>{try{return new Date(iso).toLocaleString("en-US",{timeZone:"America/Los_Angeles",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return""}};
-function syncBar(){return `<div class="hint"><span>Menu checked ${esc(fmt(MENU.checkedAt))}${MENU.changedAt&&MENU.changedAt!==MENU.checkedAt?" · last change "+esc(fmt(MENU.changedAt)):""}</span><span><button data-reload>Refresh</button> · <a href="${SYNC_URL}" target="_blank" rel="noopener">Sync now (managers)</a></span></div>`}
+function syncBar(){
+ const checked=`Menu checked ${esc(fmt(MENU.checkedAt))}${MENU.changedAt&&MENU.changedAt!==MENU.checkedAt?" · last change "+esc(fmt(MENU.changedAt)):""}`;
+ if(!MANAGER)return `<div class="hint"><span>${checked}</span><span><button data-reload>Refresh</button></span></div>`;
+ return `<div class="hint mgr"><span><b>Manager mode</b> · ${checked}</span><span>${getKey()?`<button data-sync>Sync now</button> · <button data-connect>Phone connected</button>`:`<button data-connect>Connect this phone to edit &amp; sync</button>`}</span></div>${SYNCMSG?`<p class="mgrmsg" role="status">${esc(SYNCMSG)}</p>`:""}`;
+}
 function mapView(){
  app.className="wrap home";
  const src=MENU.mapSource?"data/map.jpg":"";
@@ -246,17 +289,18 @@ function body(d){
  return h;
 }
 function panel(){
- if(!open){layer.innerHTML="";document.body.style.overflow="";lastFocus&&lastFocus.focus();return}
+ if(!open){EDITING=false;layer.innerHTML="";document.body.style.overflow="";lastFocus&&lastFocus.focus();return}
  const [si,di]=open,s=SECS[si],d=s.d[di],st=stLabel(d),prev=s.d[di-1],next=s.d[di+1];
  const warn=d.why.length?`<p class="note ${d.safety?"safety":"check"}">${d.why.map(esc).join("<br><br>")}</p>`:d.safety?`<p class="note safety">The menu text shows an allergen the write-up doesn’t list. Check with the kitchen.</p>`:"";
  layer.innerHTML=`<div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="pt">
- <div class="phead"><h3 id="pt">${esc(d.n)}</h3><button class="x" data-close aria-label="Close">×</button>
+ <div class="phead${MANAGER?" ed":""}"><h3 id="pt">${esc(d.n)}</h3>${MANAGER&&!EDITING?`<button class="edbtn" data-edit>Edit</button>`:""}<button class="x" data-close aria-label="Close">×</button>
  <div class="meta">${esc(cap(s.t))}${d.p?" · "+esc(d.p):""}${st?` · <span class="st ${st[0]}">${st[1]}</span>`:""}</div>
  <div class="mline">${esc(d.l)}</div></div>
- <div class="seg" role="tablist">${["Say it","Ingredients","Allergens"].map((t,i)=>`<button role="tab" data-tab="${i}" aria-selected="${i===tab}">${t}</button>`).join("")}</div>
- <div class="pbody">${warn}${body(d)}</div>
- <div class="pnav"><button data-step="-1" ${prev?"":"disabled"}>‹ ${esc(prev?prev.n:"")}</button><button data-step="1" ${next?"":"disabled"}>${esc(next?next.n:"")} ›</button></div></div>`;
- document.body.style.overflow="hidden";layer.querySelector(".x").focus({preventScroll:true});
+ ${EDITING?"":`<div class="seg" role="tablist">${["Say it","Ingredients","Allergens"].map((t,i)=>`<button role="tab" data-tab="${i}" aria-selected="${i===tab}">${t}</button>`).join("")}</div>`}
+ <div class="pbody">${EDITING?editorHTML(d):warn+body(d)}</div>
+ ${EDITING?"":`<div class="pnav"><button data-step="-1" ${prev?"":"disabled"}>‹ ${esc(prev?prev.n:"")}</button><button data-step="1" ${next?"":"disabled"}>${esc(next?next.n:"")} ›</button></div>`}</div>`;
+ document.body.style.overflow="hidden";
+ if(EDITING){preview();const f=layer.querySelector("#e-say");f&&f.focus({preventScroll:true})}else layer.querySelector(".x").focus({preventScroll:true});
 }
 function route(){
  if(!MENU)return;
@@ -271,7 +315,8 @@ function flipTo(hash){
  setTimeout(()=>{location.hash=hash;const n=document.getElementById("c3");if(n){n.classList.add("in");requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.remove("in")))}},320);
 }
 document.addEventListener("click",e=>{
- const t=e.target.closest("[data-sec],[data-d],[data-menu],[data-map],[data-flip],[data-close],[data-tab],[data-step],[data-reload]");if(!t)return;
+ const t=e.target.closest("[data-sec],[data-d],[data-menu],[data-map],[data-flip],[data-close],[data-tab],[data-step],[data-reload],[data-sync],[data-connect],[data-edit],[data-cancel],[data-addrow],[data-addalso],[data-addgrp],[data-del],[data-savekey],[data-forget],[data-closemodal]");if(!t)return;
+ if(managerClick(t))return;
  if(t.hasAttribute("data-flip")){flipTo("menu");return}
  if(t.hasAttribute("data-map")){flipTo("");return}
  if(t.hasAttribute("data-reload")){load();return}
@@ -283,7 +328,8 @@ document.addEventListener("click",e=>{
  if(t.dataset.step){open=[open[0],open[1]+ +t.dataset.step];panel();return}
 });
 document.addEventListener("keydown",e=>{
- if(!open)return;
+ if(e.key==="Escape"&&document.getElementById("modal")){closeModal();return}
+ if(!open||EDITING||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
  if(e.key==="Escape"){open=null;panel()}
  else if(e.key==="ArrowRight"&&SECS[open[0]].d[open[1]+1]){open=[open[0],open[1]+1];panel()}
  else if(e.key==="ArrowLeft"&&open[1]>0){open=[open[0],open[1]-1];panel()}
@@ -292,10 +338,147 @@ window.addEventListener("hashchange",()=>{open=null;panel();route()});
 async function load(){
  try{
   const ts="?t="+Date.now();
-  const [m,w]=await Promise.all([fetch("data/menu.json"+ts,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("menu");return r.json()}),fetch("writeups.md"+ts,{cache:"no-store"}).then(r=>r.ok?r.text():"")]);
-  MENU=m;W=parseWriteups(w);prepare();route();
+  const wp=MANAGER&&getKey()?readRemote().then(x=>x.text).catch(()=>fetch("writeups.md"+ts,{cache:"no-store"}).then(r=>r.ok?r.text():"")):fetch("writeups.md"+ts,{cache:"no-store"}).then(r=>r.ok?r.text():"");
+  const [m,w]=await Promise.all([fetch("data/menu.json"+ts,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("menu");return r.json()}),wp]);
+  MENU=m;HEADER=headerOf(w);W=parseWriteups(w);prepare();if(!EDITING)route();
  }catch(e){app.innerHTML='<p class="msg">The menu hasn’t been synced yet, or it couldn’t load. Try again in a minute.</p>'}
 }
+/* ---------- manager mode: edit + sync (needs a GitHub key saved on this phone) ---------- */
+const b64enc=t=>{const b=new TextEncoder().encode(t);let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
+const b64dec=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+const gh=(path,opt={})=>fetch(API+path,{...opt,headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+getKey(),"X-GitHub-Api-Version":"2022-11-28",...(opt.body?{"Content-Type":"application/json"}:{})}});
+async function readRemote(){const r=await gh("/contents/writeups.md?ref=main");if(!r.ok)throw new Error("Could not read the write-ups ("+r.status+")");const j=await r.json();return{text:b64dec(j.content),sha:j.sha}}
+function headerOf(text){const i=text.search(/^## /m);return i<0?text.trimEnd():text.slice(0,i).trimEnd()}
+const omitTxt=o=>o==="yes"?" (can omit)":o==="no"?" (can't omit)":"";
+function serializeDish(w){
+ const L=["## "+w.name];
+ if(w.say)L.push("say: "+w.say);
+ w.menu.forEach(m=>L.push("menu: "+m));
+ for(const g of w.groups){
+  if(g.name)L.push("### "+g.name);
+  g.items.forEach(i=>L.push("- "+i.text+omitTxt(i.omit)+(i.extra.length?" ["+i.extra.join(", ")+"]":"")));
+  if(g.also.length)L.push("also: "+g.also.map(a=>a.text+omitTxt(a.omit)).join(", "));
+ }
+ w.notes.forEach(n=>L.push("note: "+n));
+ w.checks.forEach(c=>L.push("check: "+c));
+ return L.join("\n");
+}
+const serializeAll=(header,WW)=>(header?header+"\n\n":"")+Object.values(WW).map(serializeDish).join("\n\n")+"\n";
+const oneLine=s=>s.replace(/[\r\n]+/g," ").trim();
+function rowHTML(kind,it){
+ it=it||{text:"",omit:null,extra:[]};
+ return `<div class="row2" data-kind="${kind}"><input class="r-text" aria-label="${kind==="i"?"Ingredient":"Allergen"}" placeholder="${kind==="i"?"Ingredient, e.g. smoked aioli":"Allergen, e.g. gluten (shared fryer)"}" value="${esc(it.text)}">
+ <select class="r-omit" aria-label="Can it be omitted?"><option value="">Omit? —</option><option value="yes"${it.omit==="yes"?" selected":""}>✓ Can omit</option><option value="no"${it.omit==="no"?" selected":""}>✗ Can’t omit</option></select>
+ <button type="button" class="r-del" data-del aria-label="Remove">×</button>${kind==="i"?`<input class="r-extra" aria-label="Hidden allergens" placeholder="Hidden allergens, if any (e.g. gluten, soy)" value="${esc((it.extra||[]).join(", "))}">`:""}</div>`;
+}
+function groupHTML(g){
+ g=g||{name:"",items:[],also:[]};
+ return `<fieldset class="grpbox"><input class="g-name" aria-label="Preparation name" placeholder="Preparation name (optional, e.g. grilled)" value="${esc(g.name)}">
+ <div class="rows">${(g.items.length?g.items:[null]).map(i=>rowHTML("i",i)).join("")}</div>
+ <button type="button" class="lnk" data-addrow>+ Add ingredient</button>
+ <div class="sub2">Allergens that don’t come from one ingredient (fryer, cross-contact…)</div>
+ <div class="arows">${g.also.map(a=>rowHTML("a",a)).join("")}</div>
+ <button type="button" class="lnk" data-addalso>+ Add allergen</button></fieldset>`;
+}
+function editorHTML(d){
+ const w=d.w||{say:"",menu:[],groups:[],notes:[],checks:[]};
+ const gs=w.groups.length?w.groups:[{name:"",items:[],also:[]}];
+ return `<form id="ed" class="ed" autocomplete="off">
+ ${getKey()?"":`<p class="note check">This phone isn’t connected yet, so edits can’t be saved. <button type="button" class="lnk" data-connect>Connect this phone</button></p>`}
+ <label class="fl">Say it at the table<textarea id="e-say" rows="3" placeholder="What the server says">${esc(w.say)}</textarea></label>
+ <div class="h">Ingredients</div>
+ <div id="e-groups">${gs.map(groupHTML).join("")}</div>
+ <button type="button" class="lnk" data-addgrp>+ Add a preparation (e.g. chilled / grilled)</button>
+ <div class="h">Allergens preview</div><div id="e-prev" class="prev"></div>
+ <label class="fl" style="margin-top:14px">Good to know (one per line)<textarea id="e-notes" rows="3">${esc(w.notes.join("\n"))}</textarea></label>
+ <label class="fl">Kitchen reminder (keeps the dish marked out of date until cleared; one per line)<textarea id="e-checks" rows="2">${esc(w.checks.join("\n"))}</textarea></label>
+ <label class="ck"><input type="checkbox" id="e-cur" checked><span>This write-up matches today’s menu text: “${esc(d.l)}”</span></label>
+ <div class="edbar"><button type="button" class="btn2" data-cancel>Cancel</button><button type="submit" class="btn" id="e-save">Save</button></div>
+ <p id="e-msg" class="emsg" role="status"></p></form>`;
+}
+function readForm(d){
+ const f=layer.querySelector("#ed");if(!f)return null;
+ const groups=[...f.querySelectorAll(".grpbox")].map(gb=>({name:oneLine(gb.querySelector(".g-name").value),
+  items:[...gb.querySelectorAll('.row2[data-kind="i"]')].map(r=>({text:oneLine(r.querySelector(".r-text").value).replace(/[\[\]]/g,""),omit:r.querySelector(".r-omit").value||null,extra:r.querySelector(".r-extra").value.split(",").map(x=>x.trim().toLowerCase().replace(/[\[\]]/g,"")).filter(Boolean)})).filter(i=>i.text),
+  also:[...gb.querySelectorAll('.row2[data-kind="a"]')].map(r=>({text:oneLine(r.querySelector(".r-text").value).replace(/,(?![^()]*\))/g,";"),omit:r.querySelector(".r-omit").value||null})).filter(a=>a.text)}))
+  .filter(g=>g.items.length||g.also.length);
+ const lines=id=>f.querySelector(id).value.split(/\n/).map(oneLine).filter(Boolean);
+ return{name:d.raw,say:oneLine(f.querySelector("#e-say").value),menu:f.querySelector("#e-cur").checked?d.lines.slice():(d.w?d.w.menu.slice():[]),groups,notes:lines("#e-notes"),checks:lines("#e-checks")};
+}
+function preview(){
+ const d=curDish();const w=readForm(d);const box=layer.querySelector("#e-prev");if(!w||!box)return;
+ const multi=w.groups.filter(g=>g.items.length).length>1;
+ const alg=multi?w.groups.map(g=>({name:g.name,list:buildAllergens(g.items,g.also,"")})):[{name:"",list:buildAllergens(w.groups.flatMap(g=>g.items),w.groups.flatMap(g=>g.also),"")}];
+ box.innerHTML=alg.some(g=>g.list.length)?alg.filter(g=>g.list.length).map(g=>`${g.name?`<div class="grp">${esc(g.name)}</div>`:""}<ul class="alg">${g.list.map(a=>`<li><span class="mk ${a.status}">${a.status==="yes"?"✓":a.status==="no"?"✗":"?"}</span><span class="an">${esc(a.name)}</span><span class="al ${a.status}">${a.status==="yes"?"Can omit":a.status==="no"?"Can’t omit":"Ask kitchen"}</span></li>`).join("")}</ul>`).join(""):'<div class="empty">Add ingredients and the allergens appear here.</div>';
+}
+const curDish=()=>open?SECS[open[0]].d[open[1]]:null;
+async function saveDish(d){
+ const msg=layer.querySelector("#e-msg"),btn=layer.querySelector("#e-save");
+ const say=(t,c)=>{msg.textContent=t;msg.className="emsg "+(c||"")};
+ if(!getKey()){say("Connect this phone first (button at the top).","err");return}
+ const w=readForm(d);btn.disabled=true;say("Saving…");
+ try{
+  const {text,sha}=await readRemote();
+  const WW=parseWriteups(text),k=norm(d.raw);
+  const empty=!w.say&&!w.groups.length&&!w.notes.length&&!w.checks.length;
+  if(empty)delete WW[k];else WW[k]=w;
+  const out=serializeAll(headerOf(text),WW);
+  const r=await gh("/contents/writeups.md",{method:"PUT",body:JSON.stringify({message:"Edit write-up: "+d.raw,content:b64enc(out),sha,branch:"main"})});
+  if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(r.status===409||r.status===422?"Someone else saved at the same moment. Tap Save again.":r.status===401||r.status===403?"This phone’s key doesn’t have permission to save. Reconnect it.":"Save failed ("+r.status+") "+(j.message||""))}
+  HEADER=headerOf(text);W=WW;prepare();EDITING=false;
+  SYNCMSG="Saved “"+d.n+"”. Staff phones will show it in about a minute.";
+  panel();route();
+ }catch(e){btn.disabled=false;say(e.message,"err")}
+}
+async function syncNow(){
+ if(!getKey()){openModal();return}
+ const before=MENU.checkedAt;SYNCMSG="Starting the sync…";route();
+ try{
+  const r=await gh("/actions/workflows/sync.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main"})});
+  if(r.status!==204)throw new Error(r.status===401||r.status===403?"This phone’s key can’t start a sync. Reconnect it.":"Sync didn’t start ("+r.status+").");
+  SYNCMSG="Sync started. Checking the published menu… this takes about a minute.";route();
+  for(let i=0;i<16;i++){await new Promise(res=>setTimeout(res,15000));const m=await fetch("data/menu.json?t="+Date.now(),{cache:"no-store"}).then(x=>x.json()).catch(()=>null);if(m&&m.checkedAt!==before){SYNCMSG="Synced at "+fmt(m.checkedAt)+(m.changedAt===m.checkedAt?". The menu changed and the guide is updated.":". No menu changes.");await load();return}}
+  SYNCMSG="The sync is taking longer than usual. Tap Refresh in a few minutes.";route();
+ }catch(e){SYNCMSG=e.message;route()}
+}
+function openModal(){
+ closeModal();const has=!!getKey();
+ const m=document.createElement("div");m.innerHTML=`<div class="scrim" data-closemodal style="z-index:30"></div><div class="modal ed" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">${has?"This phone is connected":"Connect this phone"}</h3>
+ ${has?`<p>Edits and syncs from this phone save to the guide. Disconnect it if the phone is shared or lost.</p><div class="edbar" style="position:static"><button class="btn2" data-forget>Disconnect</button><button class="btn" data-closemodal>Done</button></div>`:
+ `<p>Paste the guide’s manager key once. It stays only on this phone.</p><ol><li>Get the key from Chelsi (or create one: GitHub → Settings → Developer settings → Fine-grained tokens, repository <b>folia-menu-guide</b> only, with <b>Contents</b> and <b>Actions</b> set to Read and write).</li><li>Paste it below and tap Connect.</li></ol>
+ <label class="fl">Manager key<input type="password" id="k-in" autocomplete="off" spellcheck="false"></label><p id="k-msg" class="emsg" role="status"></p>
+ <div class="edbar" style="position:static"><button class="btn2" data-closemodal>Cancel</button><button class="btn" data-savekey>Connect</button></div>`}</div>`;
+ m.id="modalwrap";document.body.appendChild(m);const i=m.querySelector("#k-in");i&&i.focus();
+}
+function closeModal(){const m=document.getElementById("modalwrap");m&&m.remove()}
+async function saveKey(){
+ const v=(document.getElementById("k-in").value||"").trim(),msg=document.getElementById("k-msg");
+ if(!v){msg.textContent="Paste the key first.";msg.className="emsg err";return}
+ msg.textContent="Checking…";msg.className="emsg";
+ try{const r=await fetch(API,{headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+v}});const j=await r.json().catch(()=>({}));
+  if(!r.ok||!(j.permissions&&j.permissions.push))throw new Error(r.status===401?"That key wasn’t accepted.":"That key can’t edit this guide.");
+  if(!setKey(v))throw new Error("This browser won’t let the page remember the key (private mode?).");
+  closeModal();SYNCMSG="This phone is connected. You can edit dishes and sync.";await load();
+ }catch(e){msg.textContent=e.message;msg.className="emsg err"}
+}
+function managerClick(t){
+ if(t.hasAttribute("data-sync")){syncNow();return true}
+ if(t.hasAttribute("data-connect")){openModal();return true}
+ if(t.hasAttribute("data-closemodal")){closeModal();return true}
+ if(t.hasAttribute("data-savekey")){saveKey();return true}
+ if(t.hasAttribute("data-forget")){setKey("");closeModal();SYNCMSG="This phone is disconnected.";route();return true}
+ if(t.hasAttribute("data-edit")){EDITING=true;panel();return true}
+ if(t.hasAttribute("data-cancel")){EDITING=false;panel();return true}
+ if(t.hasAttribute("data-addrow")){t.previousElementSibling.insertAdjacentHTML("beforeend",rowHTML("i"));t.previousElementSibling.lastElementChild.querySelector("input").focus();return true}
+ if(t.hasAttribute("data-addalso")){t.previousElementSibling.insertAdjacentHTML("beforeend",rowHTML("a"));t.previousElementSibling.lastElementChild.querySelector("input").focus();preview();return true}
+ if(t.hasAttribute("data-addgrp")){layer.querySelector("#e-groups").insertAdjacentHTML("beforeend",groupHTML());return true}
+ if(t.hasAttribute("data-del")){t.closest(".row2").remove();preview();return true}
+ return false;
+}
+document.addEventListener("input",e=>{if(EDITING&&e.target.closest("#ed"))preview()});
+document.addEventListener("change",e=>{if(EDITING&&e.target.closest("#ed"))preview()});
+document.addEventListener("submit",e=>{if(e.target.id==="ed"){e.preventDefault();saveDish(curDish())}});
+if(new URLSearchParams(location.search).has("selftest"))window.__fmg={parseWriteups,serializeAll,headerOf};
 load();
 }
 </script>
