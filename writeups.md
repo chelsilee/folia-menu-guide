@@ -79,8 +79,8 @@ note: Can be made gluten free.
 say: Braised beef in a cacio e pepe cream
 menu: braised beef, cacio e pepe cream
 - pasta (can omit) [semolina, egg, turmeric]
-- ragu [sambal, carrot, onion, celery, red pepper, beef fat, beef tongue, ketchup, red wine, olive oil]
-- cacio e pepe cream [pecorino, cream, black pepper]
+- ragu: sambal, carrot, onion, celery, red pepper, beef fat, beef tongue, ketchup, red wine, olive oil (can't omit)
+- cacio e pepe cream: pecorino, cream, black pepper
 note: The pasta dough is semolina, egg and turmeric. It can be made gluten free (the pasta is swapped).
 
 ## honey roasted duck breast
