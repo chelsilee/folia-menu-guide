@@ -61,7 +61,8 @@ jobs:
           git add data
           git diff --cached --quiet || git commit -m "Menu sync $(TZ=America/Los_Angeles date '+%b %-d %-I:%M%p')"
           # A write-up saved during the sync would make a plain push fail, so pick it up first.
-          git pull --rebase
+          # If another sync saved menu data meanwhile, keep this run's newer data.
+          git pull --rebase -X theirs
           git push
 
       - uses: actions/configure-pages@v5
