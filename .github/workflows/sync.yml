@@ -2,10 +2,13 @@ name: Sync Folia menu
 
 on:
   schedule:
-    # 3:30pm Pacific. Two entries cover daylight time (22:30 UTC) and standard time (23:30 UTC);
-    # the first step keeps only the one that matches today's Pacific offset.
-    - cron: "30 22 * * *"
-    - cron: "30 23 * * *"
+    # Afternoon tries, about 3, 4 and 5pm Pacific. GitHub often runs scheduled jobs late or skips
+    # them, so several tries keep the guide current. Four entries cover daylight and standard time;
+    # the first step keeps only the runs that land between 3pm and 5:59pm Pacific.
+    - cron: "7 22 * * *"
+    - cron: "7 23 * * *"
+    - cron: "7 0 * * *"
+    - cron: "7 1 * * *"
   workflow_dispatch:
   # Republish whenever the guide or the write-ups change (e.g. an edit saved from manager mode).
   push:
@@ -28,12 +31,12 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - name: Check it is 3:30pm Pacific
+      - name: Check it is the afternoon in Pacific time
         id: gate
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          if [ "$(TZ=America/Los_Angeles date +%z)" = "-0700" ]; then want="30 22 * * *"; else want="30 23 * * *"; fi
-          if [ "${{ github.event.schedule }}" = "$want" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
+          hour=$(TZ=America/Los_Angeles date +%-H)
+          if [ "$hour" -ge 15 ] && [ "$hour" -le 17 ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
 
       - uses: actions/checkout@v4
         if: steps.gate.outputs.go == 'true'
@@ -57,6 +60,8 @@ jobs:
           git config user.email "folia-menu-sync@users.noreply.github.com"
           git add data
           git diff --cached --quiet || git commit -m "Menu sync $(TZ=America/Los_Angeles date '+%b %-d %-I:%M%p')"
+          # A write-up saved during the sync would make a plain push fail, so pick it up first.
+          git pull --rebase
           git push
 
       - uses: actions/configure-pages@v5
