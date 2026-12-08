@@ -229,19 +229,31 @@ const slug=t=>norm(t).replace(/ /g,"-")||"menu";
 const app=document.getElementById("app"),layer=document.getElementById("layer");
 const cap=s=>s.replace(/(^|[\s(\-])([a-zà-ÿ])/g,(m,a,c)=>a+c.toUpperCase()).replace(/\b(And|Of|Du|De|La|With)\b/g,w=>w.toLowerCase()).replace(/\(6 Pc\)/,"(6 pc)").replace(/B&b/,"B&B");
 
+/* ingredients taken only from the menu description, e.g. "grilled — butter, scallion" */
+function fromMenu(lines){
+ const split=t=>t.split(/,|·|\band\b|&/i).map(x=>x.replace(/\*/g,"").trim()).filter(Boolean).map(x=>({text:x,omit:null,extra:[]}));
+ const named=lines.length>1&&lines.every(l=>/ — /.test(l));
+ return named?lines.map(l=>{const[a,...b]=l.split(" — ");return{name:a.trim(),items:split(b.join(" — ")),also:[]}}):[{name:"",items:split(lines.join(", ").replace(/ — /g,", ")),also:[]}];
+}
 function prepare(){
  SECS=MENU.sections.map(s=>({id:slug(s.title),t:s.title,d:s.dishes.map(x=>{
-  const w=W[norm(x.name)]||null;const lines=x.lines||[];const menuText=lines.join(" · ");
-  let status="ok",why=[];
-  if(!w)status="missing";
-  else{if(w.menu.length&&norm(w.menu.join(" "))!==norm(lines.join(" "))){status="check";why.push("The menu now reads “"+menuText+"”. This write-up was done for “"+w.menu.join(" · ")+"”, so details may have changed.")}
+  const lines=x.lines||[];const menuText=lines.join(" · ");
+  let w=W[norm(x.name)]||null;
+  let status="ok",why=[],derived=false;
+  if(!w){status="missing";derived=lines.length>0;w=derived?{say:"",menu:[],groups:fromMenu(lines),notes:[],checks:[],derived:true}:null}
+  else{if(w.menu.length&&norm(w.menu.join(" "))!==norm(lines.join(" "))){
+    /* Rule: never carry old ingredients or allergens over to a changed dish. Show only what the new description says. */
+    status="check";derived=true;
+    why.push("The menu changed to “"+menuText+"”. The old write-up is hidden. Ingredients and allergens below come only from the new menu description. Confirm everything with the kitchen.");
+    w={say:"",menu:w.menu.slice(),groups:fromMenu(lines),notes:[],checks:[],derived:true}}
    if(w.checks.length){status="check";why.push(...w.checks)}}
+  const scan=derived?x.name+" · "+menuText:menuText;
   const groups=w?w.groups:[];
   const multi=groups.filter(g=>g.items.length).length>1;
-  const alg=multi?groups.map(g=>({name:g.name,list:buildAllergens(g.items,g.also,"")})):[{name:"",list:buildAllergens(groups.flatMap(g=>g.items),groups.flatMap(g=>g.also),menuText)}];
-  if(multi){const known=new Set(alg.flatMap(g=>g.list.map(a=>a.name)));const extra=allergensIn(menuText).filter(a=>!known.has(a));if(extra.length)alg.push({name:"from the menu text",list:extra.map(a=>({name:a,sources:[],fromMenu:true,detail:[],status:"ask"}))})}
+  const alg=multi?groups.map(g=>({name:g.name,list:buildAllergens(g.items,g.also,"")})):[{name:"",list:buildAllergens(groups.flatMap(g=>g.items),groups.flatMap(g=>g.also),scan)}];
+  if(multi){const known=new Set(alg.flatMap(g=>g.list.map(a=>a.name)));const extra=allergensIn(scan).filter(a=>!known.has(a));if(extra.length)alg.push({name:derived?"from the dish name":"from the menu text",list:extra.map(a=>({name:a,sources:[],fromMenu:true,detail:[],status:"ask"}))})}
   const safety=alg.some(g=>g.list.some(a=>a.fromMenu&&!a.sources.length&&["shellfish","fish","peanut","tree nuts"].includes(a.name)))&&!!w;
-  return{n:cap(x.name),raw:x.name,p:x.price,lines,l:menuText,w,status,why,alg,safety,isRaw:/\*/.test(x.price||"")};
+  return{n:cap(x.name),raw:x.name,p:x.price,lines,l:menuText,w,status,why,alg,safety:safety&&!derived,derived,isRaw:/\*/.test(x.price||"")};
  })}));
 }
 
@@ -278,15 +290,15 @@ function section(si){
 }
 function body(d){
  const miss='<div class="empty">Not written up yet. Check with the kitchen before answering questions about this dish.</div>';
- if(tab===0)return `<div class="h">Say it at the table</div>`+(d.w&&d.w.say?`<p class="quote">“${esc(d.w.say)}”</p>`:(d.w?'<div class="empty">No spiel written yet. Use the menu line for now.</div>':miss)+`<div class="h">On the menu</div><p class="quote">${esc(d.l)}</p>`)+(d.w&&d.w.notes.length?`<div class="h">Good to know</div><ol class="facts">${d.w.notes.map(n=>`<li><span>${esc(n)}</span></li>`).join("")}</ol>`:"");
+ if(tab===0)return `<div class="h">Say it at the table</div>`+(d.w&&d.w.say?`<p class="quote">“${esc(d.w.say)}”</p>`:(d.w&&d.status!=="missing"?'<div class="empty">No spiel written yet. Use the menu line for now.</div>':miss)+`<div class="h">On the menu</div><p class="quote">${esc(d.l)}</p>`)+(d.w&&d.w.notes.length?`<div class="h">Good to know</div><ol class="facts">${d.w.notes.map(n=>`<li><span>${esc(n)}</span></li>`).join("")}</ol>`:"");
  if(tab===1){const gs=d.w?d.w.groups.filter(g=>g.items.length):[];if(!gs.length)return `<div class="h">Ingredients in full</div>${miss}`;
-  return `<div class="h">Ingredients in full</div>`+gs.map(g=>`${g.name?`<div class="grp">${esc(g.name)}</div>`:""}<ul class="ing">${g.items.map(i=>`<li><span>${esc(i.text)}</span>${i.omit==="yes"?'<span class="tag yes">✓ can omit</span>':i.omit==="no"?'<span class="tag no">✗ can’t omit</span>':""}</li>`).join("")}</ul>`).join("")}
+  return `<div class="h">${d.derived?"From the menu description only":"Ingredients in full"}</div>`+(d.derived?'<div class="empty">Not confirmed by the kitchen. Check before answering guest questions.</div>':"")+gs.map(g=>`${g.name?`<div class="grp">${esc(g.name)}</div>`:""}<ul class="ing">${g.items.map(i=>`<li><span>${esc(i.text)}</span>${i.omit==="yes"?'<span class="tag yes">✓ can omit</span>':i.omit==="no"?'<span class="tag no">✗ can’t omit</span>':""}</li>`).join("")}</ul>`).join("")}
  const any=d.alg.some(g=>g.list.length);
  let h=`<div class="h">Allergens</div>`;
  if(!any)return h+miss;
  h+=`<div class="legend2"><span>✓ can be omitted</span><span>✗ can’t be omitted</span><span>? ask the kitchen</span></div>`;
- h+=d.alg.filter(g=>g.list.length).map(g=>`${g.name?`<div class="grp">${esc(g.name)}</div>`:""}<ul class="alg">${g.list.map(a=>{const mk=a.status==="yes"?"✓":a.status==="no"?"✗":"?";const lab=a.status==="yes"?"Can omit":a.status==="no"?"Can’t omit":"Ask kitchen";const from=[...new Set(a.sources.filter(s=>s.from).map(s=>s.from))];const info=[from.length?"From: "+from.join(", "):"",a.detail.join("; "),a.fromMenu&&!a.sources.length?"Spotted in the menu text, not in the write-up":""].filter(Boolean).join(" · ");return`<li><span class="mk ${a.status}">${mk}</span><span class="an">${esc(a.name)}</span><span class="al ${a.status}">${lab}</span>${info?`<span class="af">${esc(info)}</span>`:""}</li>`}).join("")}</ul>`).join("");
- if(!d.w)h+=`<div class="empty" style="margin-top:12px">Only what the menu text shows. The full allergen list isn’t written up yet.</div>`;
+ h+=d.alg.filter(g=>g.list.length).map(g=>`${g.name?`<div class="grp">${esc(g.name)}</div>`:""}<ul class="alg">${g.list.map(a=>{const mk=a.status==="yes"?"✓":a.status==="no"?"✗":"?";const lab=a.status==="yes"?"Can omit":a.status==="no"?"Can’t omit":"Ask kitchen";const from=[...new Set(a.sources.filter(s=>s.from).map(s=>s.from))];const info=[from.length?"From: "+from.join(", "):"",a.detail.join("; "),a.fromMenu&&!a.sources.length?(d.derived?"Spotted in the dish name or menu text":"Spotted in the menu text, not in the write-up"):""].filter(Boolean).join(" · ");return`<li><span class="mk ${a.status}">${mk}</span><span class="an">${esc(a.name)}</span><span class="al ${a.status}">${lab}</span>${info?`<span class="af">${esc(info)}</span>`:""}</li>`}).join("")}</ul>`).join("");
+ if(!d.w||d.derived)h+=`<div class="empty" style="margin-top:12px">Only what the menu description shows. Nothing here is confirmed by the kitchen. Always ask.</div>`;
  if(d.isRaw)h+=`<div class="h">Raw</div><ol class="facts"><li><span>Served raw or undercooked (marked * on the menu).</span></li></ol>`;
  return h;
 }
