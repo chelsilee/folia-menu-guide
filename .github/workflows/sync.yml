@@ -2,7 +2,7 @@ name: Sync Folia menu
 
 on:
   schedule:
-    # Every hour; the first step keeps any run between 8am and 8:59pm Pacific (works in daylight
+    # Every hour; the first step keeps any run from midnight to 4:59pm Pacific (works in daylight
     # and standard time). GitHub starts scheduled jobs late and skips many of them, so every run
     # it does start in that window is used.
     - cron: "7 * * * *"
@@ -28,12 +28,12 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - name: Check it is a sync hour in Pacific time
+      - name: Check it is before 5pm Pacific
         id: gate
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           hour=$(TZ=America/Los_Angeles date +%-H)
-          if [ "$hour" -ge 8 ] && [ "$hour" -le 20 ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
+          if [ "$hour" -le 16 ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
 
       - uses: actions/checkout@v4
         if: steps.gate.outputs.go == 'true'
