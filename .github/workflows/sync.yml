@@ -24,9 +24,8 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      go: ${{ steps.gate.outputs.go }}
     steps:
       - name: Check it is before 5pm Pacific
         id: gate
@@ -70,6 +69,15 @@ jobs:
         with:
           path: .
 
+  # Publishing runs as its own job after the files are packaged (GitHub's recommended layout).
+  # Doing both in one job sometimes failed with "No artifacts named github-pages were found".
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
-        if: steps.gate.outputs.go == 'true'
         uses: actions/deploy-pages@v4
