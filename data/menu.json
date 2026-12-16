@@ -1,11 +1,11 @@
 {
  "source": "https://ohbz.com/design/350066e8-0825-462e-b390-770efda9d4d5?embed=true",
- "title": "FOLIA DINNER 12.09.26",
+ "title": "FOLIA DINNER 12.14.26",
  "chefs": [
   "chef reed palmer — chef eric kim",
   "chef bhavana rao"
  ],
- "footer": "three courses | 85",
+ "footer": "three courses | 89",
  "sections": [
   {
    "title": "snacks",
@@ -146,13 +146,6 @@
      ]
     },
     {
-     "name": "tuna lyonnaise",
-     "price": "",
-     "lines": [
-      "smoked aioli, frisée, habanada, lardons"
-     ]
-    },
-    {
      "name": "raviole du dauphiné",
      "price": "+32 SUPPLEMENT",
      "lines": [
@@ -289,6 +282,6 @@
   }
  ],
  "mapSource": "https://timber.mhmcdn.com/public/member/1347664/foliadinnerbackmaponly1028bleed-EcqrCR-8OYeDkOUCaaX.png",
- "checkedAt": "2026-12-13T17:26:48.469Z",
- "changedAt": "2026-12-10T09:27:01.213Z"
+ "checkedAt": "2026-12-16T12:17:07.595Z",
+ "changedAt": "2026-12-16T12:17:07.595Z"
 }
