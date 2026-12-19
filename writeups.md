@@ -171,3 +171,8 @@ menu: almond pecan maple butter & buttermilk ice cream
 - toasted almonds and pecans
 - maple syrup
 - buttermilk ice cream: egg yolk, buttermilk, cream cheese, cream
+
+## leche flan
+menu: saffron caramel, double cream
+- saffron caramel (can't omit)
+- double cream (can't omit)
