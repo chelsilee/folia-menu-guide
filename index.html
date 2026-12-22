@@ -349,13 +349,18 @@ document.addEventListener("keydown",e=>{
  else if(e.key==="ArrowLeft"&&open[1]>0){open=[open[0],open[1]-1];panel()}
 });
 window.addEventListener("hashchange",()=>{open=null;panel();route()});
-async function load(){
+async function load(retry){
  try{
   const ts="?t="+Date.now();
   const wp=MANAGER&&getKey()?readRemote().then(x=>x.text).catch(()=>fetch("writeups.md"+ts,{cache:"no-store"}).then(r=>r.ok?r.text():"")):fetch("writeups.md"+ts,{cache:"no-store"}).then(r=>r.ok?r.text():"");
-  const [m,w]=await Promise.all([fetch("data/menu.json"+ts,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("menu");return r.json()}),wp]);
+  const [m,w]=await Promise.all([fetch("data/menu.json"+ts,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("menu file "+r.status);return r.json()}),wp]);
   MENU=m;HEADER=headerOf(w);W=parseWriteups(w);prepare();if(!EDITING)route();
- }catch(e){app.innerHTML='<p class="msg">The menu hasn’t been synced yet, or it couldn’t load. Try again in a minute.</p>'}
+ }catch(e){
+  if(!retry){await new Promise(r=>setTimeout(r,2000));return load(true)}
+  const why=(e&&(e.name==="TypeError"&&/fetch|load|network/i.test(e.message))?"no connection":(e&&e.message)||String(e));
+  app.innerHTML='<p class="msg">The menu couldn’t load. Check your connection and tap Try again.<br><button data-retry style="margin-top:12px">Try again</button><br><small style="opacity:.6">Details: '+esc(why)+'</small></p>';
+  const b=app.querySelector("[data-retry]");b&&b.addEventListener("click",()=>{app.innerHTML='<p class="msg">Loading the menu…</p>';load()});
+ }
 }
 /* ---------- manager mode: edit + sync (needs a GitHub key saved on this phone) ---------- */
 const b64enc=t=>{const b=new TextEncoder().encode(t);let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
