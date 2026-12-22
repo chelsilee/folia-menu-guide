@@ -10,3 +10,10 @@ menu: choice of bacon or sausage, toast
 - Chicken apple sausage (can omit)
 - Bacon (can omit)
 - Toast (can omit)
+
+## Corned Beef Hash
+menu: two eggs, toast
+- two eggs (can omit)
+- toast (can omit)
+- Potato
+- Bell pepper
