@@ -5,8 +5,8 @@
 ## Healdsburg Sunrise
 menu: two eggs, roasted potatoes,
 menu: choice of bacon or sausage, toast
-- two eggs
-- roasted potatoes
-- Chicken apple sausage
-- Bacon
-- Toast
+- two eggs (can omit)
+- roasted potatoes (can omit)
+- Chicken apple sausage (can omit)
+- Bacon (can omit)
+- Toast (can omit)
