@@ -63,9 +63,9 @@ note: The kitchen notes a +39 caviar supplement.
 ## artisanal cheeses
 say: Four selections, crisp lavash, Sonoma honey
 menu: four selections, crisp lavash, sonoma honey
-- cheese (four selections)
-- honeycomb
-- lavash crackers
+- cheese (four selections) (can't omit)
+- honeycomb (can omit)
+- lavash crackers (can omit)
 
 ## mussel radiatore
 menu: salt spring mussels, spicy peanut curry, fried potato
