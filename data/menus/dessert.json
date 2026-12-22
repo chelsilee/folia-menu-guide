@@ -36,50 +36,10 @@
      ]
     }
    ]
-  },
-  {
-   "title": "dessert wine btg | 2oz",
-   "dishes": [
-    {
-     "name": "10 yr Sercial Madeira, rwc, charleston, historic art series",
-     "price": "16",
-     "lines": []
-    },
-    {
-     "name": "10 yr Verdelho Madeira, rwc, savannah, historic art series",
-     "price": "16",
-     "lines": []
-    },
-    {
-     "name": "10 yr Bual Madeira, rwc, boston, historic art series",
-     "price": "16",
-     "lines": []
-    },
-    {
-     "name": "10 yr Malmsey Madeira, rwc, new york, historic art series",
-     "price": "16",
-     "lines": []
-    },
-    {
-     "name": "5 yr Marsala Riserva, marco de bartoli, vigna miccia, superiore d'oro",
-     "price": "22",
-     "lines": []
-    },
-    {
-     "name": "Sauternes, rouimeau-lacoste 2023",
-     "price": "14",
-     "lines": []
-    },
-    {
-     "name": "20 yr Tawny Port, sandeman, porto",
-     "price": "18",
-     "lines": []
-    }
-   ]
   }
  ],
  "farms": [],
  "mapSource": "",
- "checkedAt": "2026-12-22T21:06:37.131Z",
- "changedAt": "2026-12-22T21:02:37.530Z"
+ "checkedAt": "2026-12-22T21:09:05.682Z",
+ "changedAt": "2026-12-22T21:09:05.682Z"
 }

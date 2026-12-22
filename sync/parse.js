@@ -46,6 +46,9 @@ function parseMenu(doc, html, opts) {
     i = DRINKS.indexOf(s.title); if (i >= 0) return 60 + i;
     return /wine|btg|beer|cocktail|spirit/.test(s.title) ? 80 : 50;
   };
+  // opts.skip: words that drop a section by its heading, e.g. ["wine"] drops the dessert menu's wines
+  const skip = (opts.skip || []).map(w => String(w).toLowerCase());
+  for (let i = sections.length - 1; i >= 0; i--) if (skip.some(w => sections[i].title.includes(w))) sections.splice(i, 1);
   sections.sort((a, b) => rank(a) - rank(b));
   for (const s of sections) delete s.loose;
   const looseText = [...doc.querySelectorAll("p")].filter(p => !p.closest(".wrapper")).map(T).filter(Boolean);
