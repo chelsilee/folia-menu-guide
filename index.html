@@ -60,8 +60,10 @@ h1{font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:clamp(34px,
 /* section view */
 .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--sage);font-weight:500;padding:8px 0;margin-bottom:6px}
 .tabs-sec{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 0 22px;scrollbar-width:none}
-.tabs-sec button{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--muted);background:var(--panel)}
+.tabs-sec button{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--muted);background:var(--panel)}
 .tabs-sec button[aria-current=true]{background:var(--sagebg);border-color:var(--sage);color:var(--ink)}
+.tabs-menu{max-width:680px;margin:0 auto 14px}
+@media(max-width:600px){.tabs-menu{padding:0 16px;margin-bottom:10px}}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .card{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-height:132px}
 .card:hover,.card:focus-visible{border-color:var(--sage)}
@@ -165,8 +167,8 @@ let EDITING=false,SYNCMSG="",HEADER="";
 
 /* ---------- allergen rules: ingredient words -> allergen ---------- */
 const RULES=[
- ["gluten",/\b(bread|crouton|lavash|cracker|rye|semolina|pasta|flour|puff pastry|freekeh|panko|wheat|farro|barley|radiatore|campanelle|caramelle|raviole|gnocchi|malt|brioche|crumble|pastry|cake)s?\b/],
- ["dairy",/\b(butter|cream|milk|cheese|ricotta|pecorino|parmesan|parmigiano|yogurt|buttermilk|cr[eè]me|cremeux|mascarpone|burrata|ice cream|b[ée]arnaise|panna cotta|ghee)\b/],
+ ["gluten",/\b(bread|crouton|lavash|cracker|rye|semolina|pasta|flour|puff pastry|freekeh|panko|wheat|farro|barley|radiatore|campanelle|caramelle|raviole|gnocchi|malt|brioche|crumble|pastry|cake|baguette|sourdough|toast|muffin|croissant|pancake|waffle|biscuit|bagel|scone|bun|tortilla|benedict|banana bread)s?\b/],
+ ["dairy",/\b(butter|cream|milk|cheese|ricotta|pecorino|parmesan|parmigiano|yogurt|buttermilk|cr[eè]me|cremeux|mascarpone|burrata|ice cream|b[ée]arnaise|panna cotta|ghee|latte|cappuccino|mocha|macchiato|cortado|parfait)\b/],
  ["egg",/\b(eggs?|yolks?|aioli|mayonnaise|mayo|dijonnaise|meringue|b[ée]arnaise|custard|flan|curd)\b/],
  ["tree nuts",/\b(almonds?|walnuts?|pecans?|hazelnuts?|pistachios?|cashews?|macadamia|pine nuts?|muhammara)\b/],
  ["peanut",/\bpeanuts?\b/],
@@ -224,10 +226,23 @@ function buildAllergens(items,also,menuText){
 
 /* ---------- data ---------- */
 let MENU=null,W={},SECS=[],open=null,tab=0,lastFocus=null;
+/* all menus (menus.json): ALL[id] = {cfg, menu, W, header}; CUR = the menu on screen */
+let MENUS=[],ALL={},CUR="dinner";
+const cfgOf=id=>(ALL[id]||{}).cfg||{id,label:"Dinner",data:"data/menu.json",writeups:"writeups.md"};
+const LABEL=()=>cfgOf(CUR).label||"Dinner";
+const menuHash=(id=CUR)=>id==="dinner"?"menu":"m-"+id;
+const secHash=sid=>CUR==="dinner"?sid:CUR+"/"+sid;
+function setMenu(id){if(!ALL[id])id="dinner";CUR=id;const a=ALL[id];MENU=a.menu;W=a.W;HEADER=a.header;prepare()}
+function parseHash(){const h=decodeURIComponent(location.hash.slice(1));
+ if(!h)return{view:"map",menu:CUR};
+ if(h==="menu")return{view:"menu",menu:"dinner"};
+ if(h.startsWith("m-"))return{view:"menu",menu:h.slice(2)};
+ const i=h.indexOf("/");if(i>0)return{view:"sec",menu:h.slice(0,i),sec:h.slice(i+1)};
+ return{view:"sec",menu:"dinner",sec:h}}
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug=t=>norm(t).replace(/ /g,"-")||"menu";
 const app=document.getElementById("app"),layer=document.getElementById("layer");
-const cap=s=>s.replace(/(^|[\s(\-])([a-zà-ÿ])/g,(m,a,c)=>a+c.toUpperCase()).replace(/\b(And|Of|Du|De|La|With)\b/g,w=>w.toLowerCase()).replace(/\(6 Pc\)/,"(6 pc)").replace(/B&b/,"B&B");
+const cap=s=>s.replace(/(^|[\s(\-])([a-zà-ÿ])/g,(m,a,c)=>a+c.toUpperCase()).replace(/\b(And|Of|Du|De|La|With)\b/g,w=>w.toLowerCase()).replace(/\(6 Pc\)/,"(6 pc)").replace(/B&b/,"B&B").replace(/\b(Ak|Btg|Abv)\b/g,w=>w.toUpperCase());
 
 /* ingredients taken only from the menu description, e.g. "grilled — butter, scallion" */
 function fromMenu(lines){
@@ -270,20 +285,25 @@ function mapView(){
  const src=MENU.mapSource?"data/map.jpg":"";
  app.innerHTML=`${syncBar()}<div class="stage"><div class="card3d" id="c3"><button class="mapface" data-flip aria-label="Folia menu map. Tap to open the menu">${src?`<img src="${src}" alt="Map from the back of the Folia menu" onerror="this.src='${esc(MENU.mapSource)}';this.onerror=null">`:'<p class="msg">Map coming with the next sync.</p>'}<span class="tapnote">Tap to open the menu</span></button></div></div>`;
 }
+function menuTabs(){
+ const ids=MENUS.filter(c=>ALL[c.id]);if(ids.length<2)return"";
+ return `<nav class="tabs-sec tabs-menu" aria-label="Menus">${ids.map(c=>`<button data-pick-menu="${esc(c.id)}" aria-current="${c.id===CUR}">${esc(c.label)}</button>`).join("")}</nav>`;
+}
 function menuView(){
  app.className="wrap home";
  const pastry=MENU.chefs.slice(1).join("<br>");
- app.innerHTML=`${syncBar()}<div class="stage"><div class="card3d" id="c3"><article class="paper" aria-label="Folia dinner menu">
+ app.innerHTML=`${syncBar()}${menuTabs()}<div class="stage"><div class="card3d" id="c3"><article class="paper" aria-label="Folia ${esc(LABEL())} menu">
  <div class="ph"><button data-map aria-label="Back to the map"><img src="${LOGO}" alt="Folia Bar &amp; Kitchen" width="520" height="183"></button><div class="pchef">${esc(MENU.chefs[0]||"")}${pastry?"<br>"+esc(MENU.chefs.slice(1).join(" / ")):""}</div></div>
  <div class="pmenu">${SECS.map((s,si)=>`<section class="psec"><button class="psh" data-sec="${s.id}">${esc(s.t)}</button>
  ${s.d.map((d,di)=>`<button class="pd" data-d="${si}-${di}"><span class="pn">${esc(d.raw)}</span>${d.p?`<span class="pp">${esc(d.p)}</span>`:""}${d.lines.length>1&&d.lines.every(x=>/ — /.test(x))?`<span class="pl two">${d.lines.map(x=>{const[a,...b]=x.split(" — ");return`<span>${esc(a)}</span><span>${esc(b.join(" — "))}</span>`}).join("")}</span>`:d.lines.map(x=>`<span class="pl">${esc(x)}</span>`).join("")}</button>`).join("")}</section>`).join("")}</div>
- <div class="pfoot">${esc(MENU.footer)}</div></article></div></div>
- <p class="homefoot">Tap a dish or section for the spiel, ingredients and allergens. Tap the logo to see the map. Menu text comes from foliabarandkitchen.com (${esc(MENU.title)}); write-ups from the Shift Menu Matrix. If a guest has an allergy, always confirm with the kitchen.</p>`;
+ ${MENU.footer?`<div class="pfoot">${esc(MENU.footer)}</div>`:""}</article></div></div>
+ <p class="homefoot">Tap a dish or section for the spiel, ingredients and allergens. Tap the logo to see the map. Menu text comes from foliabarandkitchen.com (${esc(MENU.title)}); write-ups from ${CUR==="dinner"?"the Shift Menu Matrix":"managers"}. If a guest has an allergy, always confirm with the kitchen.</p>`;
 }
+function centerTab(){const c=app.querySelector('.tabs-menu [aria-current=true]');c&&c.scrollIntoView({block:"nearest",inline:"center"})}
 function section(si){
  const s=SECS[si];app.className="wrap";
  app.innerHTML=`<button class="back" data-menu>← Full menu</button>
- <h1>${esc(cap(s.t))}</h1><div class="sub" style="margin-bottom:16px">Folia Dinner · ${s.d.length} dishes</div>
+ <h1>${esc(cap(s.t))}</h1><div class="sub" style="margin-bottom:16px">Folia ${esc(LABEL())} · ${s.d.length} ${s.d.length===1?"item":"items"}</div>
  <nav class="tabs-sec">${SECS.map((x,i)=>`<button data-sec="${x.id}" aria-current="${i===si}">${esc(cap(x.t))}</button>`).join("")}</nav>
  <div class="cards">${s.d.map((d,di)=>{const st=stLabel(d);return `<button class="card" data-d="${si}-${di}"><span class="lab"><span>${esc(cap(s.t))}${d.p?" · "+esc(d.p):""}</span>${st?`<span class="st ${st[0]}">${st[1]}</span>`:""}</span><span class="nm">${esc(d.n)}${d.isRaw?'<span class="raw">raw</span>':''}</span><span class="ln">${esc(d.l)}</span></button>`}).join("")}</div>`;
  const cur=app.querySelector('.tabs-sec [aria-current=true]');cur&&cur.scrollIntoView({block:"nearest",inline:"center"});
@@ -318,9 +338,11 @@ function panel(){
 }
 function route(){
  if(!MENU)return;
- const h=location.hash.slice(1);const si=SECS.findIndex(s=>s.id===h);
- if(si>=0)section(si);else if(h==="menu")menuView();else mapView();
- window.scrollTo(0,0);
+ const r=parseHash();
+ if(r.view!=="map"&&r.menu!==CUR&&ALL[r.menu])setMenu(r.menu);
+ const si=r.view==="sec"?SECS.findIndex(s=>s.id===r.sec):-1;
+ if(si>=0)section(si);else if(r.view==="menu"||r.view==="sec")menuView();else mapView();
+ centerTab();window.scrollTo(0,0);
 }
 function flipTo(hash){
  const c=document.getElementById("c3");
@@ -329,13 +351,14 @@ function flipTo(hash){
  setTimeout(()=>{location.hash=hash;const n=document.getElementById("c3");if(n){n.classList.add("in");requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.remove("in")))}},320);
 }
 document.addEventListener("click",e=>{
- const t=e.target.closest("[data-sec],[data-d],[data-menu],[data-map],[data-flip],[data-close],[data-tab],[data-step],[data-reload],[data-sync],[data-connect],[data-edit],[data-cancel],[data-addrow],[data-addalso],[data-addgrp],[data-del],[data-savekey],[data-forget],[data-closemodal]");if(!t)return;
+ const t=e.target.closest("[data-pick-menu],[data-sec],[data-d],[data-menu],[data-map],[data-flip],[data-close],[data-tab],[data-step],[data-reload],[data-sync],[data-connect],[data-edit],[data-cancel],[data-addrow],[data-addalso],[data-addgrp],[data-del],[data-savekey],[data-forget],[data-closemodal]");if(!t)return;
  if(managerClick(t))return;
- if(t.hasAttribute("data-flip")){flipTo("menu");return}
+ if(t.dataset.pickMenu){location.hash=menuHash(t.dataset.pickMenu);return}
+ if(t.hasAttribute("data-flip")){flipTo(menuHash());return}
  if(t.hasAttribute("data-map")){flipTo("");return}
  if(t.hasAttribute("data-reload")){load();return}
- if(t.dataset.sec){location.hash=t.dataset.sec;return}
- if(t.hasAttribute("data-menu")){location.hash="menu";return}
+ if(t.dataset.sec){location.hash=secHash(t.dataset.sec);return}
+ if(t.hasAttribute("data-menu")){location.hash=menuHash();return}
  if(t.dataset.d){lastFocus=t;open=t.dataset.d.split("-").map(Number);tab=0;panel();return}
  if(t.hasAttribute("data-close")){open=null;panel();return}
  if(t.dataset.tab){tab=+t.dataset.tab;panel();layer.querySelector(`[data-tab="${tab}"]`).focus();return}
@@ -351,10 +374,13 @@ document.addEventListener("keydown",e=>{
 window.addEventListener("hashchange",()=>{open=null;panel();route()});
 async function load(retry){
  try{
-  const ts="?t="+Date.now();
-  const wp=MANAGER&&getKey()?readRemote().then(x=>x.text).catch(()=>fetch("writeups.md"+ts,{cache:"no-store"}).then(r=>r.ok?r.text():"")):fetch("writeups.md"+ts,{cache:"no-store"}).then(r=>r.ok?r.text():"");
-  const [m,w]=await Promise.all([fetch("data/menu.json"+ts,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("menu file "+r.status);return r.json()}),wp]);
-  MENU=m;HEADER=headerOf(w);W=parseWriteups(w);prepare();if(!EDITING)route();
+  const ts="?t="+Date.now(),get=u=>fetch(u+ts,{cache:"no-store"});
+  const list=await get("menus.json").then(r=>r.ok?r.json():null).catch(()=>null)||[{id:"dinner",label:"Dinner",data:"data/menu.json",writeups:"writeups.md"}];
+  const wtext=c=>{const plain=()=>get(c.writeups).then(r=>r.ok?r.text():"").catch(()=>"");return MANAGER&&getKey()?readRemote(c.writeups).then(x=>x.text).catch(plain):plain()};
+  const got=await Promise.all(list.map(c=>Promise.all([get(c.data).then(r=>{if(!r.ok)throw new Error("menu file "+r.status);return r.json()}),wtext(c)]).then(([m,w])=>({c,m,w}),e=>({c,e}))));
+  const dinner=got.find(x=>x.c.id==="dinner");if(!dinner||dinner.e)throw (dinner&&dinner.e)||new Error("menu file missing");
+  MENUS=list;ALL={};for(const x of got)if(!x.e)ALL[x.c.id]={cfg:x.c,menu:x.m,W:parseWriteups(x.w),header:headerOf(x.w)};
+  const want=parseHash();setMenu(want.view==="map"?CUR:want.menu);if(!EDITING)route();
  }catch(e){
   if(!retry){await new Promise(r=>setTimeout(r,2000));return load(true)}
   const why=(e&&(e.name==="TypeError"&&/fetch|load|network/i.test(e.message))?"no connection":(e&&e.message)||String(e));
@@ -366,7 +392,8 @@ async function load(retry){
 const b64enc=t=>{const b=new TextEncoder().encode(t);let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
 const b64dec=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,"")),c=>c.charCodeAt(0)));
 const gh=(path,opt={})=>fetch(API+path,{...opt,headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+getKey(),"X-GitHub-Api-Version":"2022-11-28",...(opt.body?{"Content-Type":"application/json"}:{})}});
-async function readRemote(){const r=await gh("/contents/writeups.md?ref=main");if(!r.ok)throw new Error("Could not read the write-ups ("+r.status+")");const j=await r.json();return{text:b64dec(j.content),sha:j.sha}}
+async function readRemote(path){path=path||cfgOf(CUR).writeups;const r=await gh("/contents/"+path+"?ref=main");if(r.status===404)return{text:"",sha:undefined};if(!r.ok)throw new Error("Could not read the write-ups ("+r.status+")");const j=await r.json();return{text:b64dec(j.content),sha:j.sha}}
+const newHeader=()=>"# Folia "+LABEL()+" write-ups\n#\n# Same format as writeups.md (see the top of that file). Edit from the manager guide, or here.";
 function headerOf(text){const i=text.search(/^## /m);return i<0?text.trimEnd():text.slice(0,i).trimEnd()}
 const omitTxt=o=>o==="yes"?" (can omit)":o==="no"?" (can't omit)":"";
 function serializeDish(w){
@@ -437,14 +464,15 @@ async function saveDish(d){
  if(!getKey()){say("Connect this phone first (button at the top).","err");return}
  const w=readForm(d);btn.disabled=true;say("Saving…");
  try{
-  const {text,sha}=await readRemote();
+  const path=cfgOf(CUR).writeups;const {text,sha}=await readRemote(path);
   const WW=parseWriteups(text),k=norm(d.raw);
   const empty=!w.say&&!w.groups.length&&!w.notes.length&&!w.checks.length;
   if(empty)delete WW[k];else WW[k]=w;
-  const out=serializeAll(headerOf(text),WW);
-  const r=await gh("/contents/writeups.md",{method:"PUT",body:JSON.stringify({message:"Edit write-up: "+d.raw,content:b64enc(out),sha,branch:"main"})});
+  const head=headerOf(text)||newHeader();
+  const out=serializeAll(head,WW);
+  const r=await gh("/contents/"+path,{method:"PUT",body:JSON.stringify({message:"Edit write-up ("+LABEL()+"): "+d.raw,content:b64enc(out),...(sha?{sha}:{}),branch:"main"})});
   if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(r.status===409||r.status===422?"Someone else saved at the same moment. Tap Save again.":r.status===401||r.status===403?"This phone’s key doesn’t have permission to save. Reconnect it.":"Save failed ("+r.status+") "+(j.message||""))}
-  HEADER=headerOf(text);W=WW;prepare();EDITING=false;
+  HEADER=head;W=WW;ALL[CUR].W=WW;ALL[CUR].header=head;prepare();EDITING=false;
   SYNCMSG="Saved “"+d.n+"”. Staff phones will show it in about a minute.";
   panel();route();
  }catch(e){btn.disabled=false;say(e.message,"err")}
@@ -456,7 +484,7 @@ async function syncNow(){
   const r=await gh("/actions/workflows/sync.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main"})});
   if(r.status!==204){const j=await r.json().catch(()=>({}));const why=" (GitHub says: "+r.status+" "+(j.message||"no reason given")+")";throw new Error((r.status===401?"This phone’s key has expired or was deleted. Get a new key and reconnect.":r.status===403||r.status===404?"This phone’s key isn’t allowed to start syncs. Its Actions permission must be “Read and write”.":"Sync didn’t start.")+why)}
   SYNCMSG="Sync started. Checking the published menu… this takes about a minute.";route();
-  for(let i=0;i<16;i++){await new Promise(res=>setTimeout(res,15000));const m=await fetch("data/menu.json?t="+Date.now(),{cache:"no-store"}).then(x=>x.json()).catch(()=>null);if(m&&m.checkedAt!==before){SYNCMSG="Synced at "+fmt(m.checkedAt)+(m.changedAt===m.checkedAt?". The menu changed and the guide is updated.":". No menu changes.");await load();return}}
+  for(let i=0;i<16;i++){await new Promise(res=>setTimeout(res,15000));const m=await fetch(cfgOf(CUR).data+"?t="+Date.now(),{cache:"no-store"}).then(x=>x.json()).catch(()=>null);if(m&&m.checkedAt!==before){SYNCMSG="Synced at "+fmt(m.checkedAt)+(m.changedAt===m.checkedAt?". The menu changed and the guide is updated.":". No menu changes.");await load();return}}
   SYNCMSG="The sync is taking longer than usual. Tap Refresh in a few minutes.";route();
  }catch(e){SYNCMSG=e.message;route()}
 }

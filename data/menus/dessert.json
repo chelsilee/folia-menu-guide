@@ -1,0 +1,85 @@
+{
+ "source": "https://ohbz.com/design/7b4a1b79-4d9d-498c-aa8b-0aa00dfc570a?embed=true",
+ "title": "Dessert 11.19.2026",
+ "chefs": [],
+ "footer": "",
+ "sections": [
+  {
+   "title": "dessert",
+   "dishes": [
+    {
+     "name": "Banana Tarte Tatin",
+     "price": "12",
+     "lines": [
+      "almond pecan maple butter & buttermilk ice cream"
+     ]
+    },
+    {
+     "name": "Seasonal Panna Cotta",
+     "price": "12",
+     "lines": [
+      "spruce honey, citrus gelée & fire roasted citrus"
+     ]
+    },
+    {
+     "name": "Leche Flan",
+     "price": "15",
+     "lines": [
+      "saffron caramel, double cream"
+     ]
+    },
+    {
+     "name": "Folia Jaffa Mousse",
+     "price": "12",
+     "lines": [
+      "dark chocolate, citrus"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "dessert wine btg | 2oz",
+   "dishes": [
+    {
+     "name": "10 yr Sercial Madeira, rwc, charleston, historic art series",
+     "price": "16",
+     "lines": []
+    },
+    {
+     "name": "10 yr Verdelho Madeira, rwc, savannah, historic art series",
+     "price": "16",
+     "lines": []
+    },
+    {
+     "name": "10 yr Bual Madeira, rwc, boston, historic art series",
+     "price": "16",
+     "lines": []
+    },
+    {
+     "name": "10 yr Malmsey Madeira, rwc, new york, historic art series",
+     "price": "16",
+     "lines": []
+    },
+    {
+     "name": "5 yr Marsala Riserva, marco de bartoli, vigna miccia, superiore d'oro",
+     "price": "22",
+     "lines": []
+    },
+    {
+     "name": "Sauternes, rouimeau-lacoste 2023",
+     "price": "14",
+     "lines": []
+    },
+    {
+     "name": "20 yr Tawny Port, sandeman, porto",
+     "price": "18",
+     "lines": []
+    }
+   ]
+  }
+ ],
+ "farms": [],
+ "mapSource": "",
+ "checkedAt": "2026-12-22T21:02:37.530Z",
+ "changedAt": "2026-12-22T21:02:37.530Z"
+}

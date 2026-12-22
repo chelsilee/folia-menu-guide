@@ -1,0 +1,141 @@
+{
+ "source": "https://ohbz.com/design/d7288682-3a7f-47b1-8dbc-6ae0ac817e25?embed=true",
+ "title": "10.29.26 AK Lunch",
+ "chefs": [],
+ "footer": "",
+ "sections": [
+  {
+   "title": "ak lunch",
+   "dishes": [
+    {
+     "name": "Sourdough Baguette",
+     "price": "8",
+     "lines": [
+      "cultured straus butter"
+     ]
+    },
+    {
+     "name": "Hog Island Oysters (6)",
+     "price": "28",
+     "lines": [
+      "mignonette, meyer lemon"
+     ]
+    },
+    {
+     "name": "Four Artisanal Cheeses",
+     "price": "32",
+     "lines": [
+      "sonoma honey, crisp lavash"
+     ]
+    },
+    {
+     "name": "Journeyman Soppressata",
+     "price": "18",
+     "lines": [
+      "crisp lavash"
+     ]
+    },
+    {
+     "name": "Front Porch Farms Baby Iceberg",
+     "price": "16",
+     "lines": [
+      "hobbs bacon, point reyes blue cheese,",
+      "toybox tomatoes"
+     ]
+    },
+    {
+     "name": "Spaghetti al Limone",
+     "price": "20",
+     "lines": [
+      "preserved meyer lemon, bottarga"
+     ]
+    },
+    {
+     "name": "Appellation Chicken Salad",
+     "price": "20",
+     "lines": [
+      "gem lettuce, grapes, croutons,",
+      "dijon vinaigrette"
+     ]
+    },
+    {
+     "name": "Tuna Salad Sandwich",
+     "price": "18",
+     "lines": [
+      "griddled brioche, iceberg, pickled onion"
+     ]
+    },
+    {
+     "name": "Crispy Chicken Sandwich",
+     "price": "25",
+     "lines": [
+      "shredded lettuce, spicy ranch, fries"
+     ]
+    },
+    {
+     "name": "Cheeseburger",
+     "price": "26",
+     "lines": [
+      "shaved white onion, new school american cheese, fries"
+     ]
+    },
+    {
+     "name": "Fries + Aioli",
+     "price": "8",
+     "lines": [
+      "dijonnaise"
+     ]
+    },
+    {
+     "name": "The Side Salad",
+     "price": "8",
+     "lines": [
+      "harvest greens, dijon vinaigrette"
+     ]
+    },
+    {
+     "name": "Luna Rice",
+     "price": "8",
+     "lines": []
+    },
+    {
+     "name": "Jimmy's Just Picked Vegetables",
+     "price": "8",
+     "lines": [
+      "daily selection from our gardens"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "appellation kitchen plates",
+   "dishes": [
+    {
+     "name": "Pacific King Salmon",
+     "price": "30",
+     "lines": [
+      "plancha seared, caramelized meyer lemon, evoo"
+     ]
+    },
+    {
+     "name": "Petite Shoulder Filet",
+     "price": "32",
+     "lines": [
+      "pepper-seared, red wine reduction"
+     ]
+    },
+    {
+     "name": "Caramelized Mary's Chicken",
+     "price": "22",
+     "lines": [
+      "citrus-shallot jus, fresh tarragon"
+     ]
+    }
+   ]
+  }
+ ],
+ "farms": [],
+ "mapSource": "",
+ "checkedAt": "2026-12-22T21:02:37.297Z",
+ "changedAt": "2026-12-22T21:02:37.297Z"
+}

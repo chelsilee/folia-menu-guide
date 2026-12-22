@@ -1,0 +1,368 @@
+{
+ "source": "https://ohbz.com/design/0186f261-76cf-4dc0-a4c2-b820b1bf2d6e?embed=true",
+ "title": "06.08.26 AK Brunch",
+ "chefs": [],
+ "footer": "",
+ "sections": [
+  {
+   "title": "plates",
+   "dishes": [
+    {
+     "name": "Healdsburg Sunrise",
+     "price": "19",
+     "lines": [
+      "two eggs, roasted potatoes, toast, choice of bacon or sausage"
+     ]
+    },
+    {
+     "name": "House Omelette",
+     "price": "19",
+     "lines": [
+      "oyster mushrooms, lettuces"
+     ]
+    },
+    {
+     "name": "Corned Beef Hash",
+     "price": "20",
+     "lines": [
+      "two eggs, toast"
+     ]
+    },
+    {
+     "name": "Bruléed French Toast",
+     "price": "12 / 22",
+     "lines": [
+      "berries, maple syrup"
+     ]
+    },
+    {
+     "name": "Buttermilk Pancakes",
+     "price": "18",
+     "lines": [
+      "maple syrup, straus butter"
+     ]
+    },
+    {
+     "name": "Breakfast Sandwich",
+     "price": "13",
+     "lines": [
+      "two eggs, bacon, new american cheese, brioche"
+     ]
+    },
+    {
+     "name": "Eggs Benedict",
+     "price": "25 / 28",
+     "lines": [
+      "mortadella or smoked salmon"
+     ]
+    },
+    {
+     "name": "Avocado Toast",
+     "price": "20",
+     "lines": [
+      "sourdough, lettuces",
+      "add sunnyside up egg +4"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "sandwiches",
+   "dishes": [
+    {
+     "name": "Tuna Salad",
+     "price": "18",
+     "lines": [
+      "griddled brioche, iceberg, pickled onion"
+     ]
+    },
+    {
+     "name": "Cheeseburger",
+     "price": "26",
+     "lines": [
+      "shaved white onion, new school american cheese, fries"
+     ]
+    },
+    {
+     "name": "Crispy Chicken Sandwich",
+     "price": "25",
+     "lines": [
+      "shredded lettuce, spicy ranch, fries"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "salads",
+   "dishes": [
+    {
+     "name": "Chicken Salad",
+     "price": "20",
+     "lines": [
+      "gem lettuce, grapes, croutons, dijon vinaigrette"
+     ]
+    },
+    {
+     "name": "Front Porch Farms Baby Iceberg",
+     "price": "16",
+     "lines": [
+      "hobbs bacon, point reyes blue cheese, toybox tomatoes"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "pasta",
+   "dishes": [
+    {
+     "name": "Spaghetti al Limone",
+     "price": "20",
+     "lines": [
+      "preserved meyer lemon + bottarga"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "sides",
+   "dishes": [
+    {
+     "name": "Crisp New Potatoes",
+     "price": "8",
+     "lines": []
+    },
+    {
+     "name": "Bacon",
+     "price": "9",
+     "lines": []
+    },
+    {
+     "name": "Chicken Apple Sausage",
+     "price": "9",
+     "lines": []
+    },
+    {
+     "name": "Caramelized Grapefruit",
+     "price": "7",
+     "lines": []
+    },
+    {
+     "name": "Black Sesame Banana Bread",
+     "price": "7",
+     "lines": []
+    },
+    {
+     "name": "The Side Salad",
+     "price": "8",
+     "lines": [
+      "harvest greens, dijon vinaigrette"
+     ]
+    },
+    {
+     "name": "Fries & Aioli",
+     "price": "8",
+     "lines": [
+      "dijonnaise"
+     ]
+    },
+    {
+     "name": "Coffee Cake",
+     "price": "7",
+     "lines": []
+    },
+    {
+     "name": "Butter Croissant",
+     "price": "7",
+     "lines": []
+    },
+    {
+     "name": "Blueberry Muffin",
+     "price": "7",
+     "lines": []
+    },
+    {
+     "name": "Straus Yogurt Parfait",
+     "price": "13",
+     "lines": [
+      "house granola, honey, berries"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "juice bar",
+   "dishes": [
+    {
+     "name": "Daily Green",
+     "price": "12",
+     "lines": []
+    },
+    {
+     "name": "Orange",
+     "price": "12",
+     "lines": []
+    },
+    {
+     "name": "Daily Roots + Ginger",
+     "price": "12",
+     "lines": []
+    },
+    {
+     "name": "Mango Tumeric Lemonade",
+     "price": "12",
+     "lines": []
+    }
+   ]
+  },
+  {
+   "title": "brunch",
+   "dishes": [
+    {
+     "name": "Bloody Palmer",
+     "price": "16",
+     "lines": [
+      "tequila blanco, house mix, lime, tajin"
+     ]
+    },
+    {
+     "name": "Carajillo",
+     "price": "16",
+     "lines": [
+      "licor43, espresso"
+     ]
+    },
+    {
+     "name": "Mimosa",
+     "price": "15",
+     "lines": [
+      "prosecco brut, fresh OJ"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "from the house",
+   "dishes": [
+    {
+     "name": "The Foxybird",
+     "price": "18",
+     "lines": [
+      "house dark rum, campari, clarified pineapple + lime"
+     ]
+    },
+    {
+     "name": "An Herbalist",
+     "price": "18",
+     "lines": [
+      "sipsong gin, garden herbs + spices, tonic"
+     ]
+    },
+    {
+     "name": "It's Poppy Season!",
+     "price": "19",
+     "lines": [
+      "capurro pisco acholado, bell pepper, grapefruit, lime, aloe"
+     ]
+    },
+    {
+     "name": "Smoke on the Watermelon",
+     "price": "18",
+     "lines": [
+      "don fulano tequila + legendario mezcal, aperol, lime, soda"
+     ]
+    },
+    {
+     "name": "When Pigs Fly",
+     "price": "22",
+     "lines": [
+      "bacon-washed whistlepig 6yr rye, maple, bitters"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "low abv",
+   "dishes": [
+    {
+     "name": "White Noise",
+     "price": "16",
+     "lines": [
+      "st, germain, cocchi americano, bubbles"
+     ]
+    },
+    {
+     "name": "Bamboo",
+     "price": "16",
+     "lines": [
+      "amontillado sherry, dry vermouth, ango + orange bitters"
+     ]
+    },
+    {
+     "name": "Chinotto Chinato",
+     "price": "15",
+     "lines": [
+      "chinotto soda, barolo chinato"
+     ]
+    },
+    {
+     "name": "Rome with a View",
+     "price": "16",
+     "lines": [
+      "campari, dry vermouth, rich dem, lime, soda"
+     ]
+    },
+    {
+     "name": "Apple of my IPA",
+     "price": "15",
+     "lines": [
+      "yellow chartruese, suze, granny smith, ipa"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "zero proof",
+   "dishes": [
+    {
+     "name": "Charnold Palmer",
+     "price": "12",
+     "lines": [
+      "cold brew oolong, sonoma honey, appellation estate honey"
+     ]
+    },
+    {
+     "name": "Shnozberry",
+     "price": "15",
+     "lines": [
+      "it tastes like shnozberries.."
+     ]
+    },
+    {
+     "name": "Tomatoes R Us",
+     "price": "16",
+     "lines": [
+      "tomato water, verjus rouge, agave, soda"
+     ]
+    },
+    {
+     "name": "Umami Mommy",
+     "price": "17",
+     "lines": [
+      "lilly pilly, raspberry, unami bomb, lemon, egg white"
+     ]
+    },
+    {
+     "name": "Phony Negroni",
+     "price": "15",
+     "lines": [
+      "the classic we know and love 0.0% ABV"
+     ]
+    }
+   ]
+  }
+ ],
+ "farms": [],
+ "mapSource": "",
+ "checkedAt": "2026-12-22T21:02:37.004Z",
+ "changedAt": "2026-12-22T21:02:37.004Z"
+}

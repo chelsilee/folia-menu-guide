@@ -1,0 +1,150 @@
+{
+ "source": "https://ohbz.com/design/f46b7989-83ed-497c-ab71-dd97d1123877?embed=true",
+ "title": "Neighbor NIGHT 11.25.26",
+ "chefs": [
+  "chef reed palmer -chef eric kim -chef bhavana rao"
+ ],
+ "footer": "three courses | 55",
+ "sections": [
+  {
+   "title": "snacks",
+   "dishes": [
+    {
+     "name": "hog island oysters (6 pc)",
+     "price": "28 *",
+     "lines": [
+      "chilled — pink lady mignonette, granny smith apples, bay leaf",
+      "grilled — pickled cumin fennel butter, scallion, lemon"
+     ]
+    },
+    {
+     "name": "prosciutto",
+     "price": "22",
+     "lines": [
+      "crisp lavash"
+     ]
+    },
+    {
+     "name": "fried brussels sprouts",
+     "price": "10",
+     "lines": [
+      "nduja, almond, pickled fresno, whipped honeycomb, delfino cilantro"
+     ]
+    },
+    {
+     "name": "ahi tuna crisp",
+     "price": "18 *",
+     "lines": [
+      "calabrian chili, olive, mustard greens, coppa, oregano"
+     ]
+    },
+    {
+     "name": "artisanal cheeses",
+     "price": "32",
+     "lines": [
+      "four selections, crisp lavash, sonoma honey"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "first",
+   "dishes": [
+    {
+     "name": "endive salad",
+     "price": "",
+     "lines": [
+      "orange vinaigrette, alpha tolman, point reyes blue cheese"
+     ]
+    },
+    {
+     "name": "escarole soup",
+     "price": "",
+     "lines": [
+      "spiced pork meatballs, smoked pork broth"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "main",
+   "dishes": [
+    {
+     "name": "mary's chicken",
+     "price": "",
+     "lines": [
+      "badger flame beets, crispy bodega red potato, beet ketchup"
+     ]
+    },
+    {
+     "name": "roasted ham",
+     "price": "",
+     "lines": [
+      "pineapple glaze, braised & glazed kohlrabi, kohlrabi slaw"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "dessert",
+   "dishes": [
+    {
+     "name": "jaffa chocolate mousse",
+     "price": "",
+     "lines": [
+      "citrus crème fraîche, yuzu syrup"
+     ]
+    },
+    {
+     "name": "flourless almond torte",
+     "price": "",
+     "lines": [
+      "preserved raspberry"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "featured glass",
+   "dishes": [
+    {
+     "name": "cabernet sauvignon",
+     "price": "20",
+     "lines": [
+      "'bear point', alexander valley 2017"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "featured bottles",
+   "dishes": [
+    {
+     "name": "cabernet sauvignon",
+     "price": "100",
+     "lines": [
+      "'bear point', alexander valley 2017"
+     ]
+    },
+    {
+     "name": "cabernet sauvignon",
+     "price": "112",
+     "lines": [
+      "'estate', alexander valley 2021"
+     ]
+    },
+    {
+     "name": "cabernet sauvignon",
+     "price": "210",
+     "lines": [
+      "'estate' cabernet sauvignon 2010"
+     ]
+    }
+   ]
+  }
+ ],
+ "farms": [],
+ "mapSource": "",
+ "checkedAt": "2026-12-22T21:02:37.787Z",
+ "changedAt": "2026-12-22T21:02:37.787Z"
+}

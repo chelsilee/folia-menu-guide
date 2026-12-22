@@ -1,0 +1,213 @@
+{
+ "source": "https://ohbz.com/design/89e233a3-ee7a-42b8-9986-e73805228eec?embed=true",
+ "title": "04.29.26 AK Breakfast",
+ "chefs": [],
+ "footer": "",
+ "sections": [
+  {
+   "title": "plates",
+   "dishes": [
+    {
+     "name": "Healdsburg Sunrise",
+     "price": "19",
+     "lines": [
+      "two eggs, roasted potatoes,",
+      "choice of bacon or sausage, toast"
+     ]
+    },
+    {
+     "name": "Sonoma Mushroom Omelette",
+     "price": "19",
+     "lines": [
+      "oyster mushrooms, lettuces"
+     ]
+    },
+    {
+     "name": "Corned Beef Hash",
+     "price": "20",
+     "lines": [
+      "two eggs, toast"
+     ]
+    },
+    {
+     "name": "Brûléed French Toast",
+     "price": "12 / 22",
+     "lines": [
+      "berries, maple syrup"
+     ]
+    },
+    {
+     "name": "Buttermilk Pancakes",
+     "price": "18",
+     "lines": [
+      "maple syrup, straus butter"
+     ]
+    },
+    {
+     "name": "Breakfast Sandwich",
+     "price": "13",
+     "lines": [
+      "two eggs, bacon, new school american cheese, brioche"
+     ]
+    },
+    {
+     "name": "Avocado Toast",
+     "price": "20",
+     "lines": [
+      "sourdough, lettuces"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "sides",
+   "dishes": [
+    {
+     "name": "Crisp New Potatoes",
+     "price": "8",
+     "lines": []
+    },
+    {
+     "name": "Bacon",
+     "price": "9",
+     "lines": []
+    },
+    {
+     "name": "Chicken Apple Sausage",
+     "price": "9",
+     "lines": []
+    },
+    {
+     "name": "Caramelized Grapefruit",
+     "price": "7",
+     "lines": []
+    },
+    {
+     "name": "Straus Yogurt Parfait",
+     "price": "13",
+     "lines": [
+      "house granola, honey, berries"
+     ]
+    },
+    {
+     "name": "Black Sesame Banana Bread",
+     "price": "7",
+     "lines": []
+    },
+    {
+     "name": "Steel-Cut Oatmeal",
+     "price": "8",
+     "lines": [
+      "seeds + dried fruit, brown sugar"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ak breakfast",
+   "dishes": [
+    {
+     "name": "Coffee Cake Streusel Muffin",
+     "price": "7",
+     "lines": []
+    },
+    {
+     "name": "Butter Croissant",
+     "price": "7",
+     "lines": []
+    },
+    {
+     "name": "Blueberry Muffin",
+     "price": "7",
+     "lines": []
+    }
+   ]
+  },
+  {
+   "title": "coffee counter",
+   "dishes": [
+    {
+     "name": "Coffee",
+     "price": "5",
+     "lines": []
+    },
+    {
+     "name": "Mocha",
+     "price": "7",
+     "lines": []
+    },
+    {
+     "name": "Espresso",
+     "price": "5",
+     "lines": []
+    },
+    {
+     "name": "Macchiato",
+     "price": "5.50",
+     "lines": []
+    },
+    {
+     "name": "Cortado",
+     "price": "5.50",
+     "lines": []
+    },
+    {
+     "name": "Cappuccino",
+     "price": "6.50",
+     "lines": []
+    },
+    {
+     "name": "Latte",
+     "price": "6.50",
+     "lines": []
+    },
+    {
+     "name": "Mighty Leaf Tea",
+     "price": "5",
+     "lines": [
+      "green, mint, black"
+     ]
+    },
+    {
+     "name": "Matcha Latte",
+     "price": "7",
+     "lines": []
+    }
+   ]
+  },
+  {
+   "title": "juice bar",
+   "dishes": [
+    {
+     "name": "Daily Greens",
+     "price": "12",
+     "lines": []
+    },
+    {
+     "name": "Orange",
+     "price": "12",
+     "lines": []
+    },
+    {
+     "name": "Daily Roots + Ginger",
+     "price": "12",
+     "lines": []
+    },
+    {
+     "name": "Mango Tumeric Lemonade",
+     "price": "12",
+     "lines": []
+    },
+    {
+     "name": "Wellness Smoothie",
+     "price": "13",
+     "lines": []
+    }
+   ]
+  }
+ ],
+ "farms": [],
+ "mapSource": "",
+ "checkedAt": "2026-12-22T21:02:36.746Z",
+ "changedAt": "2026-12-22T21:02:36.746Z"
+}
