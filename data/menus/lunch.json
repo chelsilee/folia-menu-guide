@@ -6,34 +6,39 @@
  "sections": [
   {
    "title": "ak lunch",
+   "plain": true,
    "dishes": [
     {
      "name": "Sourdough Baguette",
      "price": "8",
      "lines": [
       "cultured straus butter"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "Hog Island Oysters (6)",
      "price": "28",
      "lines": [
       "mignonette, meyer lemon"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "Four Artisanal Cheeses",
      "price": "32",
      "lines": [
       "sonoma honey, crisp lavash"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "Journeyman Soppressata",
      "price": "18",
      "lines": [
       "crisp lavash"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "Front Porch Farms Baby Iceberg",
@@ -41,14 +46,16 @@
      "lines": [
       "hobbs bacon, point reyes blue cheese,",
       "toybox tomatoes"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "Spaghetti al Limone",
      "price": "20",
      "lines": [
       "preserved meyer lemon, bottarga"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "Appellation Chicken Salad",
@@ -56,54 +63,62 @@
      "lines": [
       "gem lettuce, grapes, croutons,",
       "dijon vinaigrette"
-     ]
+     ],
+     "b": 1
     },
     {
      "name": "Tuna Salad Sandwich",
      "price": "18",
      "lines": [
       "griddled brioche, iceberg, pickled onion"
-     ]
+     ],
+     "b": 1
     },
     {
      "name": "Crispy Chicken Sandwich",
      "price": "25",
      "lines": [
       "shredded lettuce, spicy ranch, fries"
-     ]
+     ],
+     "b": 1
     },
     {
      "name": "Cheeseburger",
      "price": "26",
      "lines": [
       "shaved white onion, new school american cheese, fries"
-     ]
+     ],
+     "b": 1
     },
     {
      "name": "Fries + Aioli",
      "price": "8",
      "lines": [
       "dijonnaise"
-     ]
+     ],
+     "b": 2
     },
     {
      "name": "The Side Salad",
      "price": "8",
      "lines": [
       "harvest greens, dijon vinaigrette"
-     ]
+     ],
+     "b": 2
     },
     {
      "name": "Luna Rice",
      "price": "8",
-     "lines": []
+     "lines": [],
+     "b": 2
     },
     {
      "name": "Jimmy's Just Picked Vegetables",
      "price": "8",
      "lines": [
       "daily selection from our gardens"
-     ]
+     ],
+     "b": 2
     }
    ]
   },
@@ -115,27 +130,31 @@
      "price": "30",
      "lines": [
       "plancha seared, caramelized meyer lemon, evoo"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "Petite Shoulder Filet",
      "price": "32",
      "lines": [
       "pepper-seared, red wine reduction"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "Caramelized Mary's Chicken",
      "price": "22",
      "lines": [
       "citrus-shallot jus, fresh tarragon"
-     ]
+     ],
+     "b": 0
     }
-   ]
+   ],
+   "sub": "served with veggies just picked by grower jimmy + first harvest luna rice"
   }
  ],
  "farms": [],
  "mapSource": "",
- "checkedAt": "2026-12-22T21:06:36.830Z",
- "changedAt": "2026-12-22T21:02:37.297Z"
+ "checkedAt": "2026-12-22T21:35:37.943Z",
+ "changedAt": "2026-12-22T21:35:28.309Z"
 }

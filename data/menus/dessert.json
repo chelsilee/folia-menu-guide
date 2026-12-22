@@ -6,40 +6,45 @@
  "sections": [
   {
    "title": "dessert",
+   "plain": true,
    "dishes": [
     {
      "name": "Banana Tarte Tatin",
      "price": "12",
      "lines": [
       "almond pecan maple butter & buttermilk ice cream"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "Seasonal Panna Cotta",
      "price": "12",
      "lines": [
       "spruce honey, citrus gelée & fire roasted citrus"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "Leche Flan",
      "price": "15",
      "lines": [
       "saffron caramel, double cream"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "Folia Jaffa Mousse",
      "price": "12",
      "lines": [
       "dark chocolate, citrus"
-     ]
+     ],
+     "b": 0
     }
    ]
   }
  ],
  "farms": [],
  "mapSource": "",
- "checkedAt": "2026-12-22T21:09:05.682Z",
- "changedAt": "2026-12-22T21:09:05.682Z"
+ "checkedAt": "2026-12-22T21:35:38.210Z",
+ "changedAt": "2026-12-22T21:35:28.597Z"
 }

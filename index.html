@@ -55,6 +55,26 @@ h1{font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:clamp(34px,
 .pl.two{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px}
 .psh:hover,.psh:focus-visible,.pd:hover .pn,.pd:focus-visible .pn{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .pfoot{text-align:right;font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:clamp(20px,3.6vw,24px);margin-top:6px}
+.ak .akh{display:flex;align-items:flex-end;gap:10px;margin:0 0 clamp(18px,3vw,28px)}
+.ak .akt{margin:0;font-family:"EB Garamond",Georgia,serif;font-weight:400;font-size:clamp(34px,8vw,52px);line-height:.9;text-transform:uppercase;color:var(--pink)}
+.ak .aks{flex:1;border-bottom:1px solid currentColor;padding-bottom:3px;font-size:13px;color:var(--pmuted);white-space:nowrap}
+.ak .akrow{margin:0 0 clamp(14px,2.6vw,22px)}
+.ak .akcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(18px,4vw,36px);align-items:start}
+.ak .aksec{margin:0 0 clamp(14px,2.6vw,22px)}
+.ak .aksec.akbox{border:1px solid var(--pmuted);padding:8px 12px}
+.ak .aksh{display:block;font-family:"EB Garamond",Georgia,serif;font-size:clamp(19px,3.4vw,22px);line-height:1.2;color:var(--pink);text-align:inherit}
+.ak .aksub{font-size:12.5px;color:var(--pmuted);margin:0 0 6px}
+.ak .akd{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;width:100%;text-align:left;padding:3px 0 5px;color:var(--pink)}
+.ak .akn{font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:clamp(15.5px,2.8vw,17px);line-height:1.25}
+.ak .akp{font-size:12.5px;color:var(--pmuted);white-space:nowrap;padding-top:2px}
+.ak .akl{grid-column:1/-1;font-weight:300;font-size:clamp(13px,2.4vw,14px);color:var(--pmuted);line-height:1.3}
+.ak .akgap{height:12px}
+.ak .aksplit .akitems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(18px,4vw,36px)}
+.ak .akcenter{text-align:center}.ak .akcenter .aksh{width:100%;text-align:center}.ak .akcenter .akp{order:3}.ak .akcenter .akd{grid-template-columns:1fr;justify-items:center;text-align:center}.ak .akcenter .akp{padding:0}
+.ak .aksingle{max-width:560px}
+.ak .aksh:hover,.ak .aksh:focus-visible,.ak .akd:hover .akn,.ak .akd:focus-visible .akn{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+@media(max-width:560px){.ak .akcols,.ak .aksplit .akitems{grid-template-columns:1fr}}
+.pkick{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--pmuted);margin-top:clamp(14px,2.6vw,20px);line-height:1.7}
 .homefoot{max-width:680px;margin:14px auto 0;font-size:13px;color:var(--muted)}
 @media(max-width:600px){.wrap.home{padding-left:0;padding-right:0;padding-top:0}.paper,.mapface{box-shadow:none}.hint{padding:12px 16px;margin:0}.homefoot{padding:0 16px}}
 /* section view */
@@ -251,7 +271,7 @@ function fromMenu(lines){
  return named?lines.map(l=>{const[a,...b]=l.split(" — ");return{name:a.trim(),items:split(b.join(" — ")),also:[]}}):[{name:"",items:split(lines.join(", ").replace(/ — /g,", ")),also:[]}];
 }
 function prepare(){
- SECS=MENU.sections.map(s=>({id:slug(s.title),t:s.title,d:s.dishes.map(x=>{
+ SECS=MENU.sections.map(s=>({id:slug(s.title),t:s.title,sub:s.sub||"",plain:!!s.plain,d:s.dishes.map(x=>{
   const lines=x.lines||[];const menuText=lines.join(" · ");
   let w=W[norm(x.name)]||null;
   let status="ok",why=[],derived=false;
@@ -268,7 +288,7 @@ function prepare(){
   const alg=multi?groups.map(g=>({name:g.name,list:buildAllergens(g.items,g.also,"")})):[{name:"",list:buildAllergens(groups.flatMap(g=>g.items),groups.flatMap(g=>g.also),scan)}];
   if(multi){const known=new Set(alg.flatMap(g=>g.list.map(a=>a.name)));const extra=allergensIn(scan).filter(a=>!known.has(a));if(extra.length)alg.push({name:derived?"from the dish name":"from the menu text",list:extra.map(a=>({name:a,sources:[],fromMenu:true,detail:[],status:"ask"}))})}
   const safety=alg.some(g=>g.list.some(a=>a.fromMenu&&!a.sources.length&&["shellfish","fish","peanut","tree nuts"].includes(a.name)))&&!!w;
-  return{n:cap(x.name),raw:x.name,p:x.price,lines,l:menuText,w,status,why,alg,safety:safety&&!derived,derived,isRaw:/\*/.test(x.price||"")};
+  return{b:x.b||0,n:cap(x.name),raw:x.name,p:x.price,lines,l:menuText,w,status,why,alg,safety:safety&&!derived,derived,isRaw:/\*/.test(x.price||"")};
  })}));
 }
 
@@ -289,15 +309,35 @@ function menuTabs(){
  const ids=MENUS.filter(c=>ALL[c.id]);if(ids.length<2)return"";
  return `<nav class="tabs-sec tabs-menu" aria-label="Menus">${ids.map(c=>`<button data-pick-menu="${esc(c.id)}" aria-current="${c.id===CUR}">${esc(c.label)}</button>`).join("")}</nav>`;
 }
+/* Appellation Kitchen menus: laid out like their printed page, from "layout" in menus.json */
+function akView(){
+ const c=cfgOf(CUR),used=new Set();
+ const find=ref=>{const [t,b]=String(ref).split("#");const si=SECS.findIndex(s=>s.t===t);return si<0?null:{si,b:b===undefined?null:+b}};
+ const item=(si,di)=>{const d=SECS[si].d[di];return`<button class="akd" data-d="${si}-${di}"><span class="akn">${esc(d.raw)}</span>${d.p?`<span class="akp">${esc(d.p)}</span>`:""}${d.lines.length?`<span class="akl">${d.lines.map(esc).join("<br>")}</span>`:""}</button>`};
+ const sec=(ref,kind)=>{const f=find(ref);if(!f)return"";const s=SECS[f.si];used.add(f.si+"#"+(f.b??"all"));
+  const ds=s.d.map((d,di)=>[d,di]).filter(([d])=>f.b===null||d.b===f.b);
+  const head=s.plain||(f.b!==null&&f.b>0)?"":`<button class="aksh" data-sec="${s.id}">${esc(cap(s.t))}</button>${s.sub?`<div class="aksub">${esc(s.sub)}</div>`:""}`;
+  const items=ds.map(([d,di],k)=>(k&&ds[k-1][0].b!==d.b?'<div class="akgap"></div>':"")+item(f.si,di)).join("");
+  return`<section class="aksec${(c.boxed||[]).includes(s.t)?" akbox":""}${kind?" ak"+kind:""}">${head}<div class="akitems">${items}</div></section>`};
+ let rows=(c.layout||[]).map(r=>r.cols?`<div class="akrow akcols">${r.cols.map(col=>`<div>${col.map(x=>sec(x)).join("")}</div>`).join("")}</div>`:r.split?`<div class="akrow">${sec(r.split,"split")}</div>`:r.center?`<div class="akrow">${sec(r.center,"center")}</div>`:r.single?`<div class="akrow">${sec(r.single,"single")}</div>`:"").join("");
+ // anything on the menu that the layout doesn't name (e.g. a new section) still shows, at the end
+ SECS.forEach((s,si)=>{if(![...used].some(u=>u.startsWith(si+"#")))rows+=`<div class="akrow">${sec(s.t,"single")}</div>`});
+ const sub=c.sub===undefined?"at Appellation Kitchen":c.sub;
+ app.innerHTML=`${syncBar()}${menuTabs()}<div class="stage"><div class="card3d" id="c3"><article class="paper ak" aria-label="${esc(c.label)} menu">
+ <header class="akh"><h2 class="akt">${esc(c.heading||c.label)}</h2><span class="aks">${esc(sub)}</span></header>${rows}</article></div></div>
+ <p class="homefoot">Tap a dish or section for the spiel, ingredients and allergens. Menu text comes from foliabarandkitchen.com (${esc(MENU.title)}). If a guest has an allergy, always confirm with the kitchen.</p>`;
+}
 function menuView(){
+ if(cfgOf(CUR).style==="ak"){app.className="wrap home";return akView()}
  app.className="wrap home";
  const pastry=MENU.chefs.slice(1).join("<br>");
  app.innerHTML=`${syncBar()}${menuTabs()}<div class="stage"><div class="card3d" id="c3"><article class="paper" aria-label="Folia ${esc(LABEL())} menu">
- <div class="ph"><button data-map aria-label="Back to the map"><img src="${LOGO}" alt="Folia Bar &amp; Kitchen" width="520" height="183"></button><div class="pchef">${esc(MENU.chefs[0]||"")}${pastry?"<br>"+esc(MENU.chefs.slice(1).join(" / ")):""}</div></div>
+ <div class="ph">${cfgOf(CUR).logo===false?"":`<button data-map aria-label="Back to the map"><img src="${LOGO}" alt="Folia Bar &amp; Kitchen" width="520" height="183"></button>`}<div class="pchef"${cfgOf(CUR).logo===false?' style="text-align:left"':""}>${esc(MENU.chefs[0]||"")}${pastry?"<br>"+esc(MENU.chefs.slice(1).join(" / ")):""}</div></div>
+ ${(MENU.notes||[]).length?`<div class="pkick">${MENU.notes.map(esc).join("<br>")}</div>`:""}
  <div class="pmenu">${SECS.map((s,si)=>`<section class="psec"><button class="psh" data-sec="${s.id}">${esc(s.t)}</button>
  ${s.d.map((d,di)=>`<button class="pd" data-d="${si}-${di}"><span class="pn">${esc(d.raw)}</span>${d.p?`<span class="pp">${esc(d.p)}</span>`:""}${d.lines.length>1&&d.lines.every(x=>/ — /.test(x))?`<span class="pl two">${d.lines.map(x=>{const[a,...b]=x.split(" — ");return`<span>${esc(a)}</span><span>${esc(b.join(" — "))}</span>`}).join("")}</span>`:d.lines.map(x=>`<span class="pl">${esc(x)}</span>`).join("")}</button>`).join("")}</section>`).join("")}</div>
- ${MENU.footer?`<div class="pfoot">${esc(MENU.footer)}</div>`:""}</article></div></div>
- <p class="homefoot">Tap a dish or section for the spiel, ingredients and allergens. Tap the logo to see the map. Menu text comes from foliabarandkitchen.com (${esc(MENU.title)}); write-ups from ${CUR==="dinner"?"the Shift Menu Matrix":"managers"}. If a guest has an allergy, always confirm with the kitchen.</p>`;
+ ${MENU.footer?`<div class="pfoot"${cfgOf(CUR).logo===false?' style="text-align:left"':""}>${esc(MENU.footer)}</div>`:""}</article></div></div>
+ <p class="homefoot">Tap a dish or section for the spiel, ingredients and allergens.${cfgOf(CUR).logo===false?"":" Tap the logo to see the map."} Menu text comes from foliabarandkitchen.com (${esc(MENU.title)}); write-ups from ${CUR==="dinner"?"the Shift Menu Matrix":"managers"}. If a guest has an allergy, always confirm with the kitchen.</p>`;
 }
 function centerTab(){const c=app.querySelector('.tabs-menu [aria-current=true]');c&&c.scrollIntoView({block:"nearest",inline:"center"})}
 function section(si){

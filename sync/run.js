@@ -33,7 +33,7 @@ async function syncOne(cfg) {
     }
   }
 
-  const content = { source: url, title: m.title, chefs: m.chefs, footer: m.footer, sections: m.sections, farms: m.farms, mapSource: cfg.id === "dinner" ? m.mapUrl : "" };
+  const content = { source: url, title: m.title, chefs: m.chefs, footer: m.footer, sections: m.sections, farms: m.farms, mapSource: cfg.id === "dinner" ? m.mapUrl : "", ...(m.notes && m.notes.length ? { notes: m.notes } : {}) };
   const strip = o => { const c = { ...o }; delete c.checkedAt; delete c.changedAt; return JSON.stringify(c); };
   const same = prev && strip(prev) === JSON.stringify(content);
   const now = new Date().toISOString();

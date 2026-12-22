@@ -13,49 +13,56 @@
      "lines": [
       "two eggs, roasted potatoes,",
       "choice of bacon or sausage, toast"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "Sonoma Mushroom Omelette",
      "price": "19",
      "lines": [
       "oyster mushrooms, lettuces"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "Corned Beef Hash",
      "price": "20",
      "lines": [
       "two eggs, toast"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "Brûléed French Toast",
      "price": "12 / 22",
      "lines": [
       "berries, maple syrup"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "Buttermilk Pancakes",
      "price": "18",
      "lines": [
       "maple syrup, straus butter"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "Breakfast Sandwich",
      "price": "13",
      "lines": [
       "two eggs, bacon, new school american cheese, brioche"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "Avocado Toast",
      "price": "20",
      "lines": [
       "sourdough, lettuces"
-     ]
+     ],
+     "b": 0
     }
    ]
   },
@@ -65,113 +72,66 @@
     {
      "name": "Crisp New Potatoes",
      "price": "8",
-     "lines": []
+     "lines": [],
+     "b": 0
     },
     {
      "name": "Bacon",
      "price": "9",
-     "lines": []
+     "lines": [],
+     "b": 0
     },
     {
      "name": "Chicken Apple Sausage",
      "price": "9",
-     "lines": []
+     "lines": [],
+     "b": 0
     },
     {
      "name": "Caramelized Grapefruit",
      "price": "7",
-     "lines": []
+     "lines": [],
+     "b": 0
     },
     {
      "name": "Straus Yogurt Parfait",
      "price": "13",
      "lines": [
       "house granola, honey, berries"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "Black Sesame Banana Bread",
      "price": "7",
-     "lines": []
+     "lines": [],
+     "b": 0
     },
     {
      "name": "Steel-Cut Oatmeal",
      "price": "8",
      "lines": [
       "seeds + dried fruit, brown sugar"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "ak breakfast",
-   "dishes": [
+     ],
+     "b": 0
+    },
     {
      "name": "Coffee Cake Streusel Muffin",
      "price": "7",
-     "lines": []
+     "lines": [],
+     "b": 1
     },
     {
      "name": "Butter Croissant",
      "price": "7",
-     "lines": []
+     "lines": [],
+     "b": 1
     },
     {
      "name": "Blueberry Muffin",
      "price": "7",
-     "lines": []
-    }
-   ]
-  },
-  {
-   "title": "coffee counter",
-   "dishes": [
-    {
-     "name": "Coffee",
-     "price": "5",
-     "lines": []
-    },
-    {
-     "name": "Mocha",
-     "price": "7",
-     "lines": []
-    },
-    {
-     "name": "Espresso",
-     "price": "5",
-     "lines": []
-    },
-    {
-     "name": "Macchiato",
-     "price": "5.50",
-     "lines": []
-    },
-    {
-     "name": "Cortado",
-     "price": "5.50",
-     "lines": []
-    },
-    {
-     "name": "Cappuccino",
-     "price": "6.50",
-     "lines": []
-    },
-    {
-     "name": "Latte",
-     "price": "6.50",
-     "lines": []
-    },
-    {
-     "name": "Mighty Leaf Tea",
-     "price": "5",
-     "lines": [
-      "green, mint, black"
-     ]
-    },
-    {
-     "name": "Matcha Latte",
-     "price": "7",
-     "lines": []
+     "lines": [],
+     "b": 1
     }
    ]
   },
@@ -181,33 +141,39 @@
     {
      "name": "Daily Greens",
      "price": "12",
-     "lines": []
+     "lines": [],
+     "b": 0
     },
     {
      "name": "Orange",
      "price": "12",
-     "lines": []
+     "lines": [],
+     "b": 0
     },
     {
      "name": "Daily Roots + Ginger",
      "price": "12",
-     "lines": []
+     "lines": [],
+     "b": 0
     },
     {
      "name": "Mango Tumeric Lemonade",
      "price": "12",
-     "lines": []
+     "lines": [],
+     "b": 0
     },
     {
      "name": "Wellness Smoothie",
      "price": "13",
-     "lines": []
+     "lines": [],
+     "b": 0
     }
-   ]
+   ],
+   "sub": "by Pressed"
   }
  ],
  "farms": [],
  "mapSource": "",
- "checkedAt": "2026-12-22T21:06:36.274Z",
- "changedAt": "2026-12-22T21:02:36.746Z"
+ "checkedAt": "2026-12-22T21:35:37.460Z",
+ "changedAt": "2026-12-22T21:35:27.643Z"
 }

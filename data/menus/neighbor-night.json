@@ -15,35 +15,40 @@
      "lines": [
       "chilled — pink lady mignonette, granny smith apples, bay leaf",
       "grilled — pickled cumin fennel butter, scallion, lemon"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "prosciutto",
      "price": "22",
      "lines": [
       "crisp lavash"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "fried brussels sprouts",
      "price": "10",
      "lines": [
       "nduja, almond, pickled fresno, whipped honeycomb, delfino cilantro"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "ahi tuna crisp",
      "price": "18 *",
      "lines": [
       "calabrian chili, olive, mustard greens, coppa, oregano"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "artisanal cheeses",
      "price": "32",
      "lines": [
       "four selections, crisp lavash, sonoma honey"
-     ]
+     ],
+     "b": 0
     }
    ]
   },
@@ -55,14 +60,16 @@
      "price": "",
      "lines": [
       "orange vinaigrette, alpha tolman, point reyes blue cheese"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "escarole soup",
      "price": "",
      "lines": [
       "spiced pork meatballs, smoked pork broth"
-     ]
+     ],
+     "b": 0
     }
    ]
   },
@@ -74,14 +81,16 @@
      "price": "",
      "lines": [
       "badger flame beets, crispy bodega red potato, beet ketchup"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "roasted ham",
      "price": "",
      "lines": [
       "pineapple glaze, braised & glazed kohlrabi, kohlrabi slaw"
-     ]
+     ],
+     "b": 0
     }
    ]
   },
@@ -93,58 +102,26 @@
      "price": "",
      "lines": [
       "citrus crème fraîche, yuzu syrup"
-     ]
+     ],
+     "b": 0
     },
     {
      "name": "flourless almond torte",
      "price": "",
      "lines": [
       "preserved raspberry"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "featured glass",
-   "dishes": [
-    {
-     "name": "cabernet sauvignon",
-     "price": "20",
-     "lines": [
-      "'bear point', alexander valley 2017"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "featured bottles",
-   "dishes": [
-    {
-     "name": "cabernet sauvignon",
-     "price": "100",
-     "lines": [
-      "'bear point', alexander valley 2017"
-     ]
-    },
-    {
-     "name": "cabernet sauvignon",
-     "price": "112",
-     "lines": [
-      "'estate', alexander valley 2021"
-     ]
-    },
-    {
-     "name": "cabernet sauvignon",
-     "price": "210",
-     "lines": [
-      "'estate' cabernet sauvignon 2010"
-     ]
+     ],
+     "b": 0
     }
    ]
   }
  ],
  "farms": [],
  "mapSource": "",
- "checkedAt": "2026-12-22T21:06:37.370Z",
- "changedAt": "2026-12-22T21:02:37.787Z"
+ "notes": [
+  "NEIGHBOR NIGHT NORTH",
+  "WEDNESDAY, DECEMBER 23"
+ ],
+ "checkedAt": "2026-12-22T21:35:38.410Z",
+ "changedAt": "2026-12-22T21:35:38.410Z"
 }

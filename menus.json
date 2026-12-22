@@ -1,8 +1,21 @@
 [
  {"id": "dinner", "label": "Dinner", "url": "https://ohbz.com/design/350066e8-0825-462e-b390-770efda9d4d5?embed=true", "data": "data/menu.json", "writeups": "writeups.md", "minDishes": 10},
- {"id": "breakfast", "label": "AK Breakfast", "url": "https://ohbz.com/design/89e233a3-ee7a-42b8-9986-e73805228eec?embed=true", "data": "data/menus/breakfast.json", "writeups": "writeups/breakfast.md", "minDishes": 5},
- {"id": "brunch", "label": "AK Weekend Brunch", "url": "https://ohbz.com/design/0186f261-76cf-4dc0-a4c2-b820b1bf2d6e?embed=true", "data": "data/menus/brunch.json", "writeups": "writeups/brunch.md", "minDishes": 5},
- {"id": "lunch", "label": "AK Lunch", "url": "https://ohbz.com/design/d7288682-3a7f-47b1-8dbc-6ae0ac817e25?embed=true", "data": "data/menus/lunch.json", "writeups": "writeups/lunch.md", "minDishes": 5},
- {"id": "dessert", "label": "Dessert", "url": "https://ohbz.com/design/7b4a1b79-4d9d-498c-aa8b-0aa00dfc570a?embed=true", "data": "data/menus/dessert.json", "writeups": "writeups/dessert.md", "minDishes": 3, "skip": ["wine"]},
- {"id": "neighbor-night", "label": "Neighbor Night North", "url": "https://ohbz.com/design/f46b7989-83ed-497c-ab71-dd97d1123877?embed=true", "data": "data/menus/neighbor-night.json", "writeups": "writeups/neighbor-night.md", "minDishes": 5}
+ {"id": "breakfast", "label": "AK Breakfast", "url": "https://ohbz.com/design/89e233a3-ee7a-42b8-9986-e73805228eec?embed=true", "data": "data/menus/breakfast.json", "writeups": "writeups/breakfast.md", "minDishes": 5,
+  "skip": ["coffee"],
+  "style": "ak", "heading": "Breakfast",
+  "layout": [{"cols": [["plates"], ["sides", "juice bar"]]}]},
+ {"id": "brunch", "label": "AK Weekend Brunch", "url": "https://ohbz.com/design/0186f261-76cf-4dc0-a4c2-b820b1bf2d6e?embed=true", "data": "data/menus/brunch.json", "writeups": "writeups/brunch.md", "minDishes": 5,
+  "skip": ["from the house", "low abv", "zero proof", "brunch"],
+  "style": "ak", "heading": "Brunch", "boxed": ["pasta"],
+  "layout": [{"cols": [["plates", "sides", "juice bar"], ["salads", "pasta", "sandwiches"]]}]},
+ {"id": "lunch", "label": "AK Lunch", "url": "https://ohbz.com/design/d7288682-3a7f-47b1-8dbc-6ae0ac817e25?embed=true", "data": "data/menus/lunch.json", "writeups": "writeups/lunch.md", "minDishes": 5,
+  "style": "ak", "heading": "Lunch",
+  "layout": [{"split": "ak lunch#0"}, {"center": "appellation kitchen plates"}, {"split": "ak lunch#1"}, {"split": "ak lunch#2"}]},
+ {"id": "dessert", "label": "Dessert", "url": "https://ohbz.com/design/7b4a1b79-4d9d-498c-aa8b-0aa00dfc570a?embed=true", "data": "data/menus/dessert.json", "writeups": "writeups/dessert.md", "minDishes": 3,
+  "skip": ["wine"],
+  "style": "ak", "heading": "Dessert", "sub": "",
+  "layout": [{"single": "dessert"}]},
+ {"id": "neighbor-night", "label": "Neighbor Night North", "url": "https://ohbz.com/design/f46b7989-83ed-497c-ab71-dd97d1123877?embed=true", "data": "data/menus/neighbor-night.json", "writeups": "writeups/neighbor-night.md", "minDishes": 5,
+  "skip": ["featured"],
+  "logo": false}
 ]
