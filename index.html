@@ -400,18 +400,18 @@ document.addEventListener("click",e=>{
  if(t.dataset.sec){location.hash=secHash(t.dataset.sec);return}
  if(t.hasAttribute("data-menu")){location.hash=menuHash();return}
  if(t.dataset.d){lastFocus=t;open=t.dataset.d.split("-").map(Number);tab=0;panel();return}
- if(t.hasAttribute("data-close")){open=null;panel();return}
+ if(t.hasAttribute("data-close")){if(EDITING){flush().then(()=>{prepare();route()})}open=null;panel();return}
  if(t.dataset.tab){tab=+t.dataset.tab;panel();layer.querySelector(`[data-tab="${tab}"]`).focus();return}
  if(t.dataset.step){open=[open[0],open[1]+ +t.dataset.step];panel();return}
 });
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"&&document.getElementById("modal")){closeModal();return}
  if(!open||EDITING||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
- if(e.key==="Escape"){open=null;panel()}
+ if(e.key==="Escape"){if(EDITING)flush().then(()=>{prepare();route()});open=null;panel()}
  else if(e.key==="ArrowRight"&&SECS[open[0]].d[open[1]+1]){open=[open[0],open[1]+1];panel()}
  else if(e.key==="ArrowLeft"&&open[1]>0){open=[open[0],open[1]-1];panel()}
 });
-window.addEventListener("hashchange",()=>{open=null;panel();route()});
+window.addEventListener("hashchange",()=>{if(EDITING)flush();open=null;panel();route()});
 async function load(retry){
  try{
   const ts="?t="+Date.now(),get=u=>fetch(u+ts,{cache:"no-store"});
@@ -479,7 +479,7 @@ function editorHTML(d){
  <label class="fl" style="margin-top:14px">Good to know (one per line)<textarea id="e-notes" rows="3">${esc(w.notes.join("\n"))}</textarea></label>
  <label class="fl">Kitchen reminder (keeps the dish marked out of date until cleared; one per line)<textarea id="e-checks" rows="2">${esc(w.checks.join("\n"))}</textarea></label>
  <label class="ck"><input type="checkbox" id="e-cur" checked><span>This write-up matches today’s menu text: “${esc(d.l)}”</span></label>
- <div class="edbar"><button type="button" class="btn2" data-cancel>Cancel</button><button type="submit" class="btn" id="e-save">Save</button></div>
+ <div class="edbar"><button type="submit" class="btn" id="e-save">Done</button></div>
  <p id="e-msg" class="emsg" role="status"></p></form>`;
 }
 function readForm(d){
@@ -498,24 +498,45 @@ function preview(){
  box.innerHTML=alg.some(g=>g.list.length)?alg.filter(g=>g.list.length).map(g=>`${g.name?`<div class="grp">${esc(g.name)}</div>`:""}<ul class="alg">${g.list.map(a=>`<li><span class="mk ${a.status}">${a.status==="yes"?"✓":a.status==="no"?"✗":"?"}</span><span class="an">${esc(a.name)}</span><span class="al ${a.status}">${a.status==="yes"?"Can omit":a.status==="no"?"Can’t omit":"Ask kitchen"}</span></li>`).join("")}</ul>`).join(""):'<div class="empty">Add ingredients and the allergens appear here.</div>';
 }
 const curDish=()=>open?SECS[open[0]].d[open[1]]:null;
-async function saveDish(d){
- const msg=layer.querySelector("#e-msg"),btn=layer.querySelector("#e-save");
- const say=(t,c)=>{msg.textContent=t;msg.className="emsg "+(c||"")};
- if(!getKey()){say("Connect this phone first (button at the top).","err");return}
- const w=readForm(d);btn.disabled=true;say("Saving…");
- try{
-  const path=cfgOf(CUR).writeups;const {text,sha}=await readRemote(path);
+/* Auto-save: every change in the editor saves itself 1.5 s after the last keystroke or tap.
+   Saves run one at a time; a clash with another save is retried. Done (or closing) saves anything left. */
+const AUTO={timer:0,dirty:false,chain:Promise.resolve()};
+const edSay=(t,c)=>{const m=layer.querySelector("#e-msg");if(m){m.textContent=t;m.className="emsg "+(c||"")}};
+function queueSave(){
+ if(!EDITING)return;
+ if(!getKey()){edSay("This phone isn’t connected, so changes can’t save. Connect it first (button at the top).","err");return}
+ AUTO.dirty=true;edSay("Saving…");clearTimeout(AUTO.timer);AUTO.timer=setTimeout(flush,1500);
+}
+function flush(){
+ clearTimeout(AUTO.timer);
+ if(!AUTO.dirty||!getKey())return AUTO.chain;
+ const d=curDish(),w=d&&readForm(d);if(!w)return AUTO.chain;
+ AUTO.dirty=false;const menu=CUR;edSay("Saving…");
+ AUTO.chain=AUTO.chain.then(()=>writeDish(d,w,menu)).then(()=>{if(!AUTO.dirty)edSay("Saved ✓ "+new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})+". Staff phones show it about a minute later.")},e=>{AUTO.dirty=true;edSay(e.message+" It will try again with your next change, or tap Done.","err")});
+ return AUTO.chain;
+}
+async function writeDish(d,w,menu){
+ const cfg=cfgOf(menu),path=cfg.writeups;
+ for(let attempt=0;;attempt++){
+  const {text,sha}=await readRemote(path);
   const WW=parseWriteups(text),k=norm(d.raw);
   const empty=!w.say&&!w.groups.length&&!w.notes.length&&!w.checks.length;
   if(empty)delete WW[k];else WW[k]=w;
-  const head=headerOf(text)||newHeader();
-  const out=serializeAll(head,WW);
-  const r=await gh("/contents/"+path,{method:"PUT",body:JSON.stringify({message:"Edit write-up ("+LABEL()+"): "+d.raw,content:b64enc(out),...(sha?{sha}:{}),branch:"main"})});
-  if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(r.status===409||r.status===422?"Someone else saved at the same moment. Tap Save again.":r.status===401||r.status===403?"This phone’s key doesn’t have permission to save. Reconnect it.":"Save failed ("+r.status+") "+(j.message||""))}
-  HEADER=head;W=WW;ALL[CUR].W=WW;ALL[CUR].header=head;prepare();EDITING=false;
-  SYNCMSG="Saved “"+d.n+"”. Staff phones will show it in about a minute.";
-  panel();route();
- }catch(e){btn.disabled=false;say(e.message,"err")}
+  const head=headerOf(text)||("# Folia "+cfg.label+" write-ups\n#\n# Same format as writeups.md (see the top of that file). Edit from the manager guide, or here.");
+  const r=await gh("/contents/"+path,{method:"PUT",body:JSON.stringify({message:"Edit write-up ("+cfg.label+"): "+d.raw,content:b64enc(serializeAll(head,WW)),...(sha?{sha}:{}),branch:"main"})});
+  if(r.ok){ALL[menu].W=WW;ALL[menu].header=head;if(menu===CUR){W=WW;HEADER=head}return}
+  if((r.status===409||r.status===422)&&attempt<3){await new Promise(res=>setTimeout(res,900));continue}
+  const j=await r.json().catch(()=>({}));
+  throw new Error(r.status===401||r.status===403?"Not saved: this phone’s key doesn’t have permission. Reconnect it.":r.status===409||r.status===422?"Not saved: someone else kept saving at the same moment.":"Not saved ("+r.status+") "+(j.message||""));
+ }
+}
+/* Done: save anything left, then leave the editor */
+async function saveDish(d){
+ const btn=layer.querySelector("#e-save");if(btn)btn.disabled=true;
+ if(!AUTO.dirty)AUTO.dirty=true; // Done always writes the form as shown
+ await flush();
+ if(AUTO.dirty){if(btn)btn.disabled=false;return} // save failed: stay in the editor, message is showing
+ EDITING=false;prepare();SYNCMSG="Saved “"+d.n+"”. Staff phones will show it in about a minute.";panel();route();
 }
 async function syncNow(){
  if(!getKey()){openModal();return}
@@ -555,15 +576,15 @@ function managerClick(t){
  if(t.hasAttribute("data-savekey")){saveKey();return true}
  if(t.hasAttribute("data-forget")){setKey("");closeModal();SYNCMSG="This phone is disconnected.";route();return true}
  if(t.hasAttribute("data-edit")){EDITING=true;panel();return true}
- if(t.hasAttribute("data-cancel")){EDITING=false;panel();return true}
+ if(t.hasAttribute("data-cancel")){saveDish(curDish());return true}
  if(t.hasAttribute("data-addrow")){t.previousElementSibling.insertAdjacentHTML("beforeend",rowHTML("i"));t.previousElementSibling.lastElementChild.querySelector("input").focus();return true}
  if(t.hasAttribute("data-addalso")){t.previousElementSibling.insertAdjacentHTML("beforeend",rowHTML("a"));t.previousElementSibling.lastElementChild.querySelector("input").focus();preview();return true}
  if(t.hasAttribute("data-addgrp")){layer.querySelector("#e-groups").insertAdjacentHTML("beforeend",groupHTML());return true}
- if(t.hasAttribute("data-del")){t.closest(".row2").remove();preview();return true}
+ if(t.hasAttribute("data-del")){t.closest(".row2").remove();preview();queueSave();return true}
  return false;
 }
-document.addEventListener("input",e=>{if(EDITING&&e.target.closest("#ed"))preview()});
-document.addEventListener("change",e=>{if(EDITING&&e.target.closest("#ed"))preview()});
+document.addEventListener("input",e=>{if(EDITING&&e.target.closest("#ed")){preview();queueSave()}});
+document.addEventListener("change",e=>{if(EDITING&&e.target.closest("#ed")){preview();queueSave()}});
 document.addEventListener("submit",e=>{if(e.target.id==="ed"){e.preventDefault();saveDish(curDish())}});
 if(new URLSearchParams(location.search).has("selftest"))window.__fmg={parseWriteups,serializeAll,headerOf};
 load();
