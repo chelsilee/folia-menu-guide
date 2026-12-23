@@ -53,6 +53,9 @@ h1{font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:clamp(34px,
 .pp{font-family:Jost,sans-serif;font-weight:300;font-size:12px;text-transform:uppercase;color:var(--pmuted);margin-left:7px;letter-spacing:.02em;white-space:nowrap}
 .pl{font-family:Jost,sans-serif;font-weight:300;font-size:clamp(13.5px,2.5vw,14.5px);color:var(--pmuted);line-height:1.3;display:block}
 .pl.two{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px}
+.pv{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:0 10px;width:100%;text-align:left;padding:1px 0;color:var(--pink);align-items:baseline}
+.pvp{font-family:Jost,sans-serif;font-weight:400;font-size:clamp(13.5px,2.5vw,14.5px);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.pv:hover .pvp,.pv:focus-visible .pvp{text-decoration-thickness:2px}.pv:hover .pl,.pv:focus-visible .pl{color:var(--pink)}
 .psh:hover,.psh:focus-visible,.pd:hover .pn,.pd:focus-visible .pn{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .pfoot{text-align:right;font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:clamp(20px,3.6vw,24px);margin-top:6px}
 .ak .akh{display:flex;align-items:flex-end;gap:10px;margin:0 0 clamp(18px,3vw,28px)}
@@ -270,8 +273,15 @@ function fromMenu(lines){
  const named=lines.length>1&&lines.every(l=>/ — /.test(l));
  return named?lines.map(l=>{const[a,...b]=l.split(" — ");return{name:a.trim(),items:split(b.join(" — ")),also:[]}}):[{name:"",items:split(lines.join(", ").replace(/ — /g,", ")),also:[]}];
 }
+/* "hog island oysters" with lines "chilled — …" and "grilled — …" becomes two dishes,
+   "hog island oysters (6 pc) — chilled" and "… — grilled", each with its own write-up */
+function splitPreps(x){
+ const ls=x.lines||[];
+ if(!(ls.length>1&&ls.every(l=>/ — /.test(l))))return[x];
+ return ls.map(l=>{const[a,...b]=l.split(" — ");const prep=a.trim();return{...x,name:x.name+" — "+prep,lines:[b.join(" — ").trim()],parent:x.name,prep}});
+}
 function prepare(){
- SECS=MENU.sections.map(s=>({id:slug(s.title),t:s.title,sub:s.sub||"",plain:!!s.plain,d:s.dishes.map(x=>{
+ SECS=MENU.sections.map(s=>({id:slug(s.title),t:s.title,sub:s.sub||"",plain:!!s.plain,d:s.dishes.flatMap(splitPreps).map(x=>{
   const lines=x.lines||[];const menuText=lines.join(" · ");
   let w=W[norm(x.name)]||null;
   let status="ok",why=[],derived=false;
@@ -288,7 +298,7 @@ function prepare(){
   const alg=multi?groups.map(g=>({name:g.name,list:buildAllergens(g.items,g.also,"")})):[{name:"",list:buildAllergens(groups.flatMap(g=>g.items),groups.flatMap(g=>g.also),scan)}];
   if(multi){const known=new Set(alg.flatMap(g=>g.list.map(a=>a.name)));const extra=allergensIn(scan).filter(a=>!known.has(a));if(extra.length)alg.push({name:derived?"from the dish name":"from the menu text",list:extra.map(a=>({name:a,sources:[],fromMenu:true,detail:[],status:"ask"}))})}
   const safety=alg.some(g=>g.list.some(a=>a.fromMenu&&!a.sources.length&&["shellfish","fish","peanut","tree nuts"].includes(a.name)))&&!!w;
-  return{b:x.b||0,n:cap(x.name),raw:x.name,p:x.price,lines,l:menuText,w,status,why,alg,safety:safety&&!derived,derived,isRaw:/\*/.test(x.price||"")};
+  return{b:x.b||0,parent:x.parent||"",prep:x.prep||"",n:cap(x.name),raw:x.name,p:x.price,lines,l:menuText,w,status,why,alg,safety:safety&&!derived,derived,isRaw:/\*/.test(x.price||"")};
  })}));
 }
 
@@ -335,7 +345,7 @@ function menuView(){
  <div class="ph">${cfgOf(CUR).logo===false?"":`<button data-map aria-label="Back to the map"><img src="${LOGO}" alt="Folia Bar &amp; Kitchen" width="520" height="183"></button>`}<div class="pchef"${cfgOf(CUR).logo===false?' style="text-align:left"':""}>${esc(MENU.chefs[0]||"")}${pastry?"<br>"+esc(MENU.chefs.slice(1).join(" / ")):""}</div></div>
  ${(MENU.notes||[]).length?`<div class="pkick">${MENU.notes.map(esc).join("<br>")}</div>`:""}
  <div class="pmenu">${SECS.map((s,si)=>`<section class="psec"><button class="psh" data-sec="${s.id}">${esc(s.t)}</button>
- ${s.d.map((d,di)=>`<button class="pd" data-d="${si}-${di}"><span class="pn">${esc(d.raw)}</span>${d.p?`<span class="pp">${esc(d.p)}</span>`:""}${d.lines.length>1&&d.lines.every(x=>/ — /.test(x))?`<span class="pl two">${d.lines.map(x=>{const[a,...b]=x.split(" — ");return`<span>${esc(a)}</span><span>${esc(b.join(" — "))}</span>`}).join("")}</span>`:d.lines.map(x=>`<span class="pl">${esc(x)}</span>`).join("")}</button>`).join("")}</section>`).join("")}</div>
+ ${s.d.map((d,di)=>d.parent?(di&&s.d[di-1].parent===d.parent?"":`<div class="pd pgroup"><span class="pn">${esc(d.parent)}</span>${d.p?`<span class="pp">${esc(d.p)}</span>`:""}${s.d.map((v,vi)=>[v,vi]).filter(([v])=>v.parent===d.parent).map(([v,vi])=>`<button class="pv" data-d="${si}-${vi}" aria-label="${esc(v.n)}"><span class="pvp">${esc(v.prep)}</span><span class="pl">${esc(v.lines.join(" "))}</span></button>`).join("")}</div>`):`<button class="pd" data-d="${si}-${di}"><span class="pn">${esc(d.raw)}</span>${d.p?`<span class="pp">${esc(d.p)}</span>`:""}${d.lines.map(x=>`<span class="pl">${esc(x)}</span>`).join("")}</button>`).join("")}</section>`).join("")}</div>
  ${MENU.footer?`<div class="pfoot"${cfgOf(CUR).logo===false?' style="text-align:left"':""}>${esc(MENU.footer)}</div>`:""}</article></div></div>
  <p class="homefoot">Tap a dish or section for the spiel, ingredients and allergens.${cfgOf(CUR).logo===false?"":" Tap the logo to see the map."} Menu text comes from foliabarandkitchen.com (${esc(MENU.title)}); write-ups from managers. If a guest has an allergy, always confirm with the kitchen.</p>`;
 }

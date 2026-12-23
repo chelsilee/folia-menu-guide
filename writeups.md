@@ -15,16 +15,16 @@
 #
 # Dishes with no block here show as "Not written up yet".
 
-## hog island oysters (6 pc)
+## hog island oysters (6 pc) — chilled
 say: Sweetwater oysters from Hog Island Oyster Co., pink lady mignonette, granny smith apple, powdered bay leaf
-menu: chilled — pink lady mignonette, granny smith apples, bay leaf
-menu: grilled — pickled cumin fennel butter, scallion, lemon
-### chilled
+menu: pink lady mignonette, granny smith apples, bay leaf
 - sweetwater oysters (Hog Island Oyster Co.)
 - mignonette: champagne vinegar, granny smith apple
 - powdered bay leaf
 also: allium
-### grilled
+
+## hog island oysters (6 pc) — grilled
+menu: pickled cumin fennel butter, scallion, lemon
 - oysters
 - pickled cumin fennel butter
 - scallion
