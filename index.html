@@ -337,7 +337,7 @@ function menuView(){
  <div class="pmenu">${SECS.map((s,si)=>`<section class="psec"><button class="psh" data-sec="${s.id}">${esc(s.t)}</button>
  ${s.d.map((d,di)=>`<button class="pd" data-d="${si}-${di}"><span class="pn">${esc(d.raw)}</span>${d.p?`<span class="pp">${esc(d.p)}</span>`:""}${d.lines.length>1&&d.lines.every(x=>/ — /.test(x))?`<span class="pl two">${d.lines.map(x=>{const[a,...b]=x.split(" — ");return`<span>${esc(a)}</span><span>${esc(b.join(" — "))}</span>`}).join("")}</span>`:d.lines.map(x=>`<span class="pl">${esc(x)}</span>`).join("")}</button>`).join("")}</section>`).join("")}</div>
  ${MENU.footer?`<div class="pfoot"${cfgOf(CUR).logo===false?' style="text-align:left"':""}>${esc(MENU.footer)}</div>`:""}</article></div></div>
- <p class="homefoot">Tap a dish or section for the spiel, ingredients and allergens.${cfgOf(CUR).logo===false?"":" Tap the logo to see the map."} Menu text comes from foliabarandkitchen.com (${esc(MENU.title)}); write-ups from ${CUR==="dinner"?"the Shift Menu Matrix":"managers"}. If a guest has an allergy, always confirm with the kitchen.</p>`;
+ <p class="homefoot">Tap a dish or section for the spiel, ingredients and allergens.${cfgOf(CUR).logo===false?"":" Tap the logo to see the map."} Menu text comes from foliabarandkitchen.com (${esc(MENU.title)}); write-ups from managers. If a guest has an allergy, always confirm with the kitchen.</p>`;
 }
 function centerTab(){const c=app.querySelector('.tabs-menu [aria-current=true]');c&&c.scrollIntoView({block:"nearest",inline:"center"})}
 function section(si){

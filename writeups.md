@@ -13,7 +13,7 @@
 #   note:   anything else staff should know
 #   check:  a reminder for the kitchen; shows the dish as out of date until removed
 #
-# Source: Shift Menu Matrix, Dec 3 2026. Dishes with no block here show as "Not written up yet".
+# Dishes with no block here show as "Not written up yet".
 
 ## hog island oysters (6 pc)
 say: Sweetwater oysters from Hog Island Oyster Co., pink lady mignonette, granny smith apple, powdered bay leaf
@@ -30,7 +30,7 @@ also: allium
 - scallion
 - lemon
 also: nightshade, soy, gluten
-check: The matrix lists grilled allergens two ways. The other version is nightshade, allium, beef and sumac/cashew family (nut). Confirm with the kitchen.
+check: There are two allergen lists for the grilled oysters. The other version is nightshade, allium, beef and sumac/cashew family (nut). Confirm with the kitchen.
 
 ## fried brussels sprouts
 menu: nduja, almond, pickled fresno, whipped honeycomb, delfino cilantro
