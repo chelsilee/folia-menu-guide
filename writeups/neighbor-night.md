@@ -11,5 +11,8 @@ menu: spiced pork and veal meatballs, smoked pork broth, rice peas, pecorino
 ## roasted ham
 menu: pineapple glaze, braised & glazed kohlrabi, kohlrabi slaw
 - pineapple glaze
+- Onion
 - kohlrabi
 - kohlrabi slaw
+- Finfish
+- Ham
