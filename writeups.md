@@ -55,6 +55,7 @@ menu: calabrian chili, olive, mustard greens, coppa, oregano
 - coppa
 - oregano
 - chopped Bluefin Tuna (can't omit)
+- red onion
 
 ## artisanal cheeses
 say: Four selections, crisp lavash, Sonoma honey
