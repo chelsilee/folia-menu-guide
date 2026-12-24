@@ -176,4 +176,4 @@ menu: almond pecan maple butter & buttermilk ice cream
 menu: saffron caramel, double cream
 - saffron caramel (can't omit)
 - oaxacan cream, heavy cream, double cream (can't omit)
-- eggs
+- eggs (can't omit)
