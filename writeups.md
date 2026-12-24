@@ -48,17 +48,12 @@ menu: nduja, almond, pickled fresno, whipped honeycomb, delfino cilantro
 also: brassica, gluten (shared fryer, cross-contact) (can't omit)
 
 ## ahi tuna crisp
-say: Diced raw ahi and seasoned ricotta on a rye cracker
-menu: cracker, tomato, biquiño pepper, perilla, ricotta
-- ahi tuna (raw)
-- dark rye cracker
-- seasoned ricotta
-- tomato aioli
-- pickled bird's beak peppers
-- perilla leaves
-- basil
-also: allium, soy
-note: The kitchen notes a +39 caviar supplement.
+menu: calabrian chili, olive, mustard greens, coppa, oregano
+- calabrian chili
+- castelveltrano and gordal olives
+- mustard greens
+- coppa
+- oregano
 
 ## artisanal cheeses
 say: Four selections, crisp lavash, Sonoma honey
