@@ -34,8 +34,8 @@ check: There are two allergen lists for the grilled oysters. The other version i
 
 ## fried brussels sprouts
 menu: nduja, almond, pickled fresno, whipped honeycomb, delfino cilantro
-- brussels sprouts
-- nduja
+- brussels sprouts (can't omit)
+- nduja (can omit)
 - almond
 - fresno peppers
 - vinegar
