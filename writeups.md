@@ -180,7 +180,7 @@ menu: saffron caramel, double cream
 
 ## folia jaffa mousse
 menu: dark chocolate, citrus
-- dark chocolate
+- dark chocolate [egg]
 - citrus zest
 - creme fraiche
 - yuzu reduction
