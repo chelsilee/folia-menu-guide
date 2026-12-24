@@ -1,6 +1,6 @@
 {
  "source": "https://ohbz.com/design/f46b7989-83ed-497c-ab71-dd97d1123877?embed=true",
- "title": "Neighbor NIGHT 11.25.26",
+ "title": "Neighbor NIGHT 12.23.26",
  "chefs": [
   "chef reed palmer -chef eric kim -chef bhavana rao"
  ],
@@ -67,7 +67,7 @@
      "name": "escarole soup",
      "price": "",
      "lines": [
-      "spiced pork meatballs, smoked pork broth"
+      "spiced pork and veal meatballs, smoked pork broth, rice peas, pecorino"
      ],
      "b": 0
     }
@@ -106,7 +106,7 @@
      "b": 0
     },
     {
-     "name": "flourless almond torte",
+     "name": "almond torte",
      "price": "",
      "lines": [
       "preserved raspberry"
@@ -122,6 +122,6 @@
   "NEIGHBOR NIGHT NORTH",
   "WEDNESDAY, DECEMBER 23"
  ],
- "checkedAt": "2026-12-23T20:35:58.611Z",
- "changedAt": "2026-12-22T21:35:38.410Z"
+ "checkedAt": "2026-12-24T00:02:28.574Z",
+ "changedAt": "2026-12-24T00:02:28.574Z"
 }
