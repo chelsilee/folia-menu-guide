@@ -36,15 +36,15 @@ check: There are two allergen lists for the grilled oysters. The other version i
 menu: nduja, almond, pickled fresno, whipped honeycomb, delfino cilantro
 - brussels sprouts (can't omit)
 - nduja (can omit)
-- almond
-- fresno peppers
-- vinegar
-- fish sauce
-- sherry
-- shallots
-- honeycomb
-- parsley
-- cilantro
+- almond (can omit)
+- fresno peppers (can omit)
+- vinegar (can't omit)
+- fish sauce (can omit)
+- sherry (can't omit)
+- shallots (can't omit)
+- honeycomb (can omit)
+- parsley (can omit)
+- cilantro (can omit)
 also: brassica, gluten (shared fryer, cross-contact) (can't omit)
 
 ## ahi tuna crisp
