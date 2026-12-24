@@ -49,7 +49,7 @@ also: brassica, gluten (shared fryer, cross-contact) (can't omit)
 
 ## ahi tuna crisp
 menu: calabrian chili, olive, mustard greens, coppa, oregano
-- calabrian chili
+- calabrian chili (can't omit)
 - castelveltrano and gordal olives (can't omit)
 - mustard greens
 - coppa (can omit)
