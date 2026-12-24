@@ -37,7 +37,7 @@ menu: nduja, almond, pickled fresno, whipped honeycomb, delfino cilantro
 - brussels sprouts (can't omit)
 - nduja (can omit)
 - almond (can omit)
-- fresno peppers (can omit)
+- fresno peppers (can omit) [soy]
 - vinegar (can't omit)
 - fish sauce (can omit)
 - sherry (can't omit)
