@@ -442,7 +442,10 @@ async function load(retry){
 const b64enc=t=>{const b=new TextEncoder().encode(t);let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
 const b64dec=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,"")),c=>c.charCodeAt(0)));
 const gh=(path,opt={})=>fetch(API+path,{...opt,headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+getKey(),"X-GitHub-Api-Version":"2022-11-28",...(opt.body?{"Content-Type":"application/json"}:{})}});
-async function readRemote(path){path=path||cfgOf(CUR).writeups;const r=await gh("/contents/"+path+"?ref=main");if(r.status===404)return{text:"",sha:undefined};if(!r.ok)throw new Error("Could not read the write-ups ("+r.status+")");const j=await r.json();return{text:b64dec(j.content),sha:j.sha}}
+/* GitHub lets a browser reuse its last answer for 60 s, so a fresh copy is always asked for, and the version a save
+   returns is remembered (LASTSAVE) and used for the next save instead of reading again. */
+const LASTSAVE={};
+async function readRemote(path,fresh){path=path||cfgOf(CUR).writeups;if(!fresh&&LASTSAVE[path])return LASTSAVE[path];const r=await gh("/contents/"+path+"?ref=main&t="+Date.now(),{cache:"no-store"});if(r.status===404)return{text:"",sha:undefined};if(!r.ok)throw new Error("Could not read the write-ups ("+r.status+")");const j=await r.json();return{text:b64dec(j.content),sha:j.sha}}
 const newHeader=()=>"# Folia "+LABEL()+" write-ups\n#\n# Same format as writeups.md (see the top of that file). Edit from the manager guide, or here.";
 function headerOf(text){const i=text.search(/^## /m);return i<0?text.trimEnd():text.slice(0,i).trimEnd()}
 const omitTxt=o=>o==="yes"?" (can omit)":o==="no"?" (can't omit)":"";
@@ -528,14 +531,16 @@ function flush(){
 async function writeDish(d,w,menu){
  const cfg=cfgOf(menu),path=cfg.writeups;
  for(let attempt=0;;attempt++){
-  const {text,sha}=await readRemote(path);
+  const {text,sha}=await readRemote(path,attempt>0);
   const WW=parseWriteups(text),k=norm(d.raw);
   const empty=!w.say&&!w.groups.length&&!w.notes.length&&!w.checks.length;
   if(empty)delete WW[k];else WW[k]=w;
   const head=headerOf(text)||("# Folia "+cfg.label+" write-ups\n#\n# Same format as writeups.md (see the top of that file). Edit from the manager guide, or here.");
-  const r=await gh("/contents/"+path,{method:"PUT",body:JSON.stringify({message:"Edit write-up ("+cfg.label+"): "+d.raw,content:b64enc(serializeAll(head,WW)),...(sha?{sha}:{}),branch:"main"})});
-  if(r.ok){ALL[menu].W=WW;ALL[menu].header=head;if(menu===CUR){W=WW;HEADER=head}return}
-  if((r.status===409||r.status===422)&&attempt<3){await new Promise(res=>setTimeout(res,900));continue}
+  const body=serializeAll(head,WW);
+  const r=await gh("/contents/"+path,{method:"PUT",body:JSON.stringify({message:"Edit write-up ("+cfg.label+"): "+d.raw,content:b64enc(body),...(sha?{sha}:{}),branch:"main"})});
+  if(r.ok){const j=await r.json().catch(()=>({}));if(j.content&&j.content.sha)LASTSAVE[path]={text:body,sha:j.content.sha};else delete LASTSAVE[path];ALL[menu].W=WW;ALL[menu].header=head;if(menu===CUR){W=WW;HEADER=head}return}
+  delete LASTSAVE[path];
+  if((r.status===409||r.status===422)&&attempt<3){await new Promise(res=>setTimeout(res,900*(attempt+1)));continue}
   const j=await r.json().catch(()=>({}));
   throw new Error(r.status===401||r.status===403?"Not saved: this phone’s key doesn’t have permission. Reconnect it.":r.status===409||r.status===422?"Not saved: someone else kept saving at the same moment.":"Not saved ("+r.status+") "+(j.message||""));
  }
