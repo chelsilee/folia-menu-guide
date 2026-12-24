@@ -77,6 +77,7 @@ h1{font-family:"EB Garamond",Georgia,serif;font-weight:500;font-size:clamp(34px,
 .ak .aksingle{max-width:560px}
 .ak .aksh:hover,.ak .aksh:focus-visible,.ak .akd:hover .akn,.ak .akd:focus-visible .akn{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 @media(max-width:560px){.ak .akcols,.ak .aksplit .akitems{grid-template-columns:1fr}}
+.nox{color:var(--red);font-family:Jost,sans-serif;font-weight:600;font-size:14px;margin-left:6px;text-decoration:none;display:inline-block}
 .pkick{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--pmuted);margin-top:clamp(14px,2.6vw,20px);line-height:1.7}
 .homefoot{max-width:680px;margin:14px auto 0;font-size:13px;color:var(--muted)}
 @media(max-width:600px){.wrap.home{padding-left:0;padding-right:0;padding-top:0}.paper,.mapface{box-shadow:none}.hint{padding:12px 16px;margin:0}.homefoot{padding:0 16px}}
@@ -275,6 +276,8 @@ function fromMenu(lines){
 }
 /* "hog island oysters" with lines "chilled — …" and "grilled — …" becomes two dishes,
    "hog island oysters (6 pc) — chilled" and "… — grilled", each with its own write-up */
+/* manager mode: a red ✗ beside dishes with nothing beyond the printed menu (no write-up, or one hidden because the menu changed) */
+const bareMark=d=>MANAGER&&(!d.w||d.derived)?'<span class="nox" title="Nothing beyond the menu yet" aria-label="(not written up)">✗</span>':"";
 function splitPreps(x){
  const ls=x.lines||[];
  if(!(ls.length>1&&ls.every(l=>/ — /.test(l))))return[x];
@@ -308,7 +311,7 @@ const fmt=iso=>{try{return new Date(iso).toLocaleString("en-US",{timeZone:"Ameri
 function syncBar(){
  const checked=`Menu checked ${esc(fmt(MENU.checkedAt))}${MENU.changedAt&&MENU.changedAt!==MENU.checkedAt?" · last change "+esc(fmt(MENU.changedAt)):""}`;
  if(!MANAGER)return `<div class="hint"><span>${checked}</span><span><button data-reload>Refresh</button></span></div>`;
- return `<div class="hint mgr"><span><b>Manager mode</b> · ${checked}</span><span>${getKey()?`<button data-sync>Sync now</button> · <button data-connect>Phone connected</button>`:`<button data-connect>Connect this phone to edit &amp; sync</button>`}</span></div>${SYNCMSG?`<p class="mgrmsg" role="status">${esc(SYNCMSG)}</p>`:""}`;
+ return `<div class="hint mgr"><span><b>Manager mode</b> · ${checked}<br><span class="nox" style="margin:0" aria-hidden="true">✗</span> nothing beyond the menu yet</span><span>${getKey()?`<button data-sync>Sync now</button> · <button data-connect>Phone connected</button>`:`<button data-connect>Connect this phone to edit &amp; sync</button>`}</span></div>${SYNCMSG?`<p class="mgrmsg" role="status">${esc(SYNCMSG)}</p>`:""}`;
 }
 function mapView(){
  app.className="wrap home";
@@ -323,7 +326,7 @@ function menuTabs(){
 function akView(){
  const c=cfgOf(CUR),used=new Set();
  const find=ref=>{const [t,b]=String(ref).split("#");const si=SECS.findIndex(s=>s.t===t);return si<0?null:{si,b:b===undefined?null:+b}};
- const item=(si,di)=>{const d=SECS[si].d[di];return`<button class="akd" data-d="${si}-${di}"><span class="akn">${esc(d.raw)}</span>${d.p?`<span class="akp">${esc(d.p)}</span>`:""}${d.lines.length?`<span class="akl">${d.lines.map(esc).join("<br>")}</span>`:""}</button>`};
+ const item=(si,di)=>{const d=SECS[si].d[di];return`<button class="akd" data-d="${si}-${di}"><span class="akn">${esc(d.raw)}${bareMark(d)}</span>${d.p?`<span class="akp">${esc(d.p)}</span>`:""}${d.lines.length?`<span class="akl">${d.lines.map(esc).join("<br>")}</span>`:""}</button>`};
  const sec=(ref,kind)=>{const f=find(ref);if(!f)return"";const s=SECS[f.si];used.add(f.si+"#"+(f.b??"all"));
   const ds=s.d.map((d,di)=>[d,di]).filter(([d])=>f.b===null||d.b===f.b);
   const head=s.plain||(f.b!==null&&f.b>0)?"":`<button class="aksh" data-sec="${s.id}">${esc(cap(s.t))}</button>${s.sub?`<div class="aksub">${esc(s.sub)}</div>`:""}`;
@@ -345,7 +348,7 @@ function menuView(){
  <div class="ph">${cfgOf(CUR).logo===false?"":`<button data-map aria-label="Back to the map"><img src="${LOGO}" alt="Folia Bar &amp; Kitchen" width="520" height="183"></button>`}<div class="pchef"${cfgOf(CUR).logo===false?' style="text-align:left"':""}>${esc(MENU.chefs[0]||"")}${pastry?"<br>"+esc(MENU.chefs.slice(1).join(" / ")):""}</div></div>
  ${(MENU.notes||[]).length?`<div class="pkick">${MENU.notes.map(esc).join("<br>")}</div>`:""}
  <div class="pmenu">${SECS.map((s,si)=>`<section class="psec"><button class="psh" data-sec="${s.id}">${esc(s.t)}</button>
- ${s.d.map((d,di)=>d.parent?(di&&s.d[di-1].parent===d.parent?"":`<div class="pd pgroup"><span class="pn">${esc(d.parent)}</span>${d.p?`<span class="pp">${esc(d.p)}</span>`:""}${s.d.map((v,vi)=>[v,vi]).filter(([v])=>v.parent===d.parent).map(([v,vi])=>`<button class="pv" data-d="${si}-${vi}" aria-label="${esc(v.n)}"><span class="pvp">${esc(v.prep)}</span><span class="pl">${esc(v.lines.join(" "))}</span></button>`).join("")}</div>`):`<button class="pd" data-d="${si}-${di}"><span class="pn">${esc(d.raw)}</span>${d.p?`<span class="pp">${esc(d.p)}</span>`:""}${d.lines.map(x=>`<span class="pl">${esc(x)}</span>`).join("")}</button>`).join("")}</section>`).join("")}</div>
+ ${s.d.map((d,di)=>d.parent?(di&&s.d[di-1].parent===d.parent?"":`<div class="pd pgroup"><span class="pn">${esc(d.parent)}</span>${d.p?`<span class="pp">${esc(d.p)}</span>`:""}${s.d.map((v,vi)=>[v,vi]).filter(([v])=>v.parent===d.parent).map(([v,vi])=>`<button class="pv" data-d="${si}-${vi}" aria-label="${esc(v.n)}"><span class="pvp">${esc(v.prep)}</span><span class="pl">${esc(v.lines.join(" "))}${bareMark(v)}</span></button>`).join("")}</div>`):`<button class="pd" data-d="${si}-${di}"><span class="pn">${esc(d.raw)}</span>${bareMark(d)}${d.p?`<span class="pp">${esc(d.p)}</span>`:""}${d.lines.map(x=>`<span class="pl">${esc(x)}</span>`).join("")}</button>`).join("")}</section>`).join("")}</div>
  ${MENU.footer?`<div class="pfoot"${cfgOf(CUR).logo===false?' style="text-align:left"':""}>${esc(MENU.footer)}</div>`:""}</article></div></div>
  <p class="homefoot">Tap a dish or section for the spiel, ingredients and allergens.${cfgOf(CUR).logo===false?"":" Tap the logo to see the map."} Menu text comes from foliabarandkitchen.com (${esc(MENU.title)}); write-ups from managers. If a guest has an allergy, always confirm with the kitchen.</p>`;
 }
@@ -355,7 +358,7 @@ function section(si){
  app.innerHTML=`<button class="back" data-menu>← Full menu</button>
  <h1>${esc(cap(s.t))}</h1><div class="sub" style="margin-bottom:16px">Folia ${esc(LABEL())} · ${s.d.length} ${s.d.length===1?"item":"items"}</div>
  <nav class="tabs-sec">${SECS.map((x,i)=>`<button data-sec="${x.id}" aria-current="${i===si}">${esc(cap(x.t))}</button>`).join("")}</nav>
- <div class="cards">${s.d.map((d,di)=>{const st=stLabel(d);return `<button class="card" data-d="${si}-${di}"><span class="lab"><span>${esc(cap(s.t))}${d.p?" · "+esc(d.p):""}</span>${st?`<span class="st ${st[0]}">${st[1]}</span>`:""}</span><span class="nm">${esc(d.n)}${d.isRaw?'<span class="raw">raw</span>':''}</span><span class="ln">${esc(d.l)}</span></button>`}).join("")}</div>`;
+ <div class="cards">${s.d.map((d,di)=>{const st=stLabel(d);return `<button class="card" data-d="${si}-${di}"><span class="lab"><span>${esc(cap(s.t))}${d.p?" · "+esc(d.p):""}</span>${st?`<span class="st ${st[0]}">${st[1]}</span>`:""}</span><span class="nm">${esc(d.n)}${bareMark(d)}${d.isRaw?'<span class="raw">raw</span>':''}</span><span class="ln">${esc(d.l)}</span></button>`}).join("")}</div>`;
  const cur=app.querySelector('.tabs-sec [aria-current=true]');cur&&cur.scrollIntoView({block:"nearest",inline:"center"});
 }
 function body(d){
