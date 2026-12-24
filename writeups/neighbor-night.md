@@ -7,3 +7,9 @@ menu: spiced pork and veal meatballs, smoked pork broth, rice peas, pecorino
 - spiced pork meatballs
 - smoked pork broth
 - Escarole (chicory
+
+## roasted ham
+menu: pineapple glaze, braised & glazed kohlrabi, kohlrabi slaw
+- pineapple glaze
+- kohlrabi
+- kohlrabi slaw
