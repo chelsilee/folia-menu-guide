@@ -3,7 +3,7 @@
 # Same format as writeups.md (see the top of that file). Edit from the manager guide, or here.
 
 ## escarole soup
-menu: spiced pork meatballs, smoked pork broth
+menu: spiced pork and veal meatballs, smoked pork broth, rice peas, pecorino
 - spiced pork meatballs
 - smoked pork broth
-- Escarole
+- Escarole (chicory
