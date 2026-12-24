@@ -177,3 +177,9 @@ menu: saffron caramel, double cream
 - saffron caramel (can't omit)
 - oaxacan cream, heavy cream, double cream (can't omit)
 - eggs (can't omit)
+
+## folia jaffa mousse
+menu: dark chocolate, citrus
+- dark chocolate
+- citrus
+- creme fraiche
