@@ -52,7 +52,7 @@ menu: calabrian chili, olive, mustard greens, coppa, oregano
 - calabrian chili
 - castelveltrano and gordal olives (can't omit)
 - mustard greens
-- coppa
+- coppa (can omit)
 - oregano
 - chopped Bluefin Tuna (can't omit)
 - red onion (can't omit)
