@@ -58,7 +58,7 @@ menu: calabrian chili, olive, mustard greens, coppa, oregano
 - red onion (can't omit)
 - sesame seeds
 - olive oil
-- lavash
+- lavash (can't omit)
 
 ## artisanal cheeses
 say: Four selections, crisp lavash, Sonoma honey
