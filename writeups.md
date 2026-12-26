@@ -66,6 +66,7 @@ menu: four selections, crisp lavash, sonoma honey
 - cheese (four selections) (can't omit)
 - honeycomb (can omit)
 - lavash crackers (can omit)
+note: - sometimes we switch to Vault
 
 ## mussel radiatore
 menu: salt spring mussels, spicy peanut curry, fried potato
