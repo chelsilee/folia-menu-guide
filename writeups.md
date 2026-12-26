@@ -104,7 +104,7 @@ menu: dungeness crab stuffed onion, dirty rice, bacon
 - dungeness crab stuffed onion
 - dirty rice (short grain rice, freekah) [gluten]
 - bacon marmalade (ginger, garlic, celery, shellfish, chilis) [nightshade]
-- black cod
+- black cod from Fisherman Joe
 
 ## heirloom cauliflower
 menu: spiced pepitas, crispy shallot, honey nut squash
