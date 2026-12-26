@@ -208,6 +208,7 @@ menu: melted onion, citrus, jowl
 - shallots
 - garlic
 - grilled chicories (can't omit)
+- hazelnuts
 
 ## grilled shrimp
 say: butterflied head-on shrimp, topped with a sweet chili aioli and delfino cilantro
