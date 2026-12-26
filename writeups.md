@@ -206,3 +206,4 @@ menu: melted onion, citrus, jowl
 - melted onion
 - citrus (melogold, oro blanco, grapefruit)
 - crispy pork jowl
+- shallots
