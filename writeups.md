@@ -221,5 +221,5 @@ also: dairy (can't omit), egg (can't omit)
 ## 28 oz. ribeye
 menu: steak fries, béarnaise, roasted garlic
 - steak fries
-- béarnaise
+- béarnaise (brown butter
 - roasted garlic
