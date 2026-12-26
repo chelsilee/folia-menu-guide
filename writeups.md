@@ -97,6 +97,7 @@ menu: badger flame beets, potato chips
 - potato chips [gluten cross-contamination]
 - chicken (thigh and breast, grilled skin-on) (can't omit)
 - chicken jus
+also: allium
 
 ## black cod
 menu: sea island rice peas, bacon marmalade, swiss chard
