@@ -197,3 +197,4 @@ menu: maitake, porcini, black truffle, cured yolk
 - black truffle
 - cured yolk
 - mushroom broth
+- sherry
