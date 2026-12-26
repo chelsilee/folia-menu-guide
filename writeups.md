@@ -88,7 +88,7 @@ note: The pasta dough is semolina, egg and turmeric. It can be made gluten free 
 menu: puntarelle, nettles, fennel pollen, coriander
 - puntarelle (dressing: anchovy, garlic, dijon, honey, lemon, vinegar, soy) (can omit)
 - nettle puree (can omit)
-- duck
+- duck (can't omit)
 - honey glaze (black sesame, garlic, maple sugar, green peppercorn, coriander, fennel pollen, salt) (can't omit)
 
 ## mary's chicken
