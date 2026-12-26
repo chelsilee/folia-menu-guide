@@ -61,7 +61,7 @@ menu: calabrian chili, olive, mustard greens, coppa, oregano
 - lavash (can't omit)
 
 ## artisanal cheeses
-say: Four selections, crisp lavash, Sonoma honey
+say: Four selections from Jasper Hill Creamery, crisp lavash, Sonoma honey
 menu: four selections, crisp lavash, sonoma honey
 - cheese (four selections) (can't omit)
 - honeycomb (can omit)
