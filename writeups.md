@@ -186,5 +186,5 @@ menu: dark chocolate, citrus
 
 ## prosciutto
 menu: crisp lavash
-- crisp lavash
+- crisp lavash (can omit)
 - prosciutto (can't omit) [nitrite]
