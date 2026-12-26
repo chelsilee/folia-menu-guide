@@ -193,7 +193,7 @@ menu: crisp lavash
 
 ## mushroom
 menu: maitake, porcini, black truffle, cured yolk
-- maitake
+- steamed maitake
 - porcini
 - black truffle
 - cured yolk
