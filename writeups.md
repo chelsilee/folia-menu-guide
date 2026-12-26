@@ -183,3 +183,8 @@ menu: dark chocolate, citrus
 - citrus zest
 - creme fraiche
 - yuzu reduction
+
+## prosciutto
+menu: crisp lavash
+- crisp lavash
+also: nitr
