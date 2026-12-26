@@ -195,7 +195,7 @@ menu: crisp lavash
 menu: maitake, porcini, black truffle, cured yolk
 - steamed maitake and porcini mushrooms (can't omit)
 - black truffle
-- shoyu cured yolk [soy]
+- shoyu cured yolk (can omit) [soy]
 - mushroom broth
 - sherry
 - black pepper
