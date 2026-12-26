@@ -71,7 +71,7 @@ note: Jasper Hill Farms is one of the most decorated artisan cheese makers in th
 ## mussel radiatore
 menu: salt spring mussels, spicy peanut curry, fried potato
 - salt spring mussels
-- spicy peanut curry
+- spicy peanut curry (can't omit)
 - fried potato
 also: allium, fish
 note: Can be made gluten free.
