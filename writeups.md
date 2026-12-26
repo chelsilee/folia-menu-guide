@@ -140,7 +140,7 @@ say: Raviole du Dauphiné
 menu: ricotta, spiny lobster, bisque
 - raviole pasta (ricotta filled) (can't omit)
 - spiny lobster (can't omit)
-- mushroom and lobster bisque
+- mushroom and lobster bisque [cream]
 - mushroom powder (in the sauce)
 also: nightshade, allium
 
