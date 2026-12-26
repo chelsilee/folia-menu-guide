@@ -89,7 +89,7 @@ menu: puntarelle, nettles, fennel pollen, coriander
 - puntarelle (dressing: anchovy, garlic, dijon, honey, lemon, vinegar, soy) (can omit)
 - nettle puree (can omit)
 - duck
-- honey glaze (black sesame, garlic, maple sugar, green peppercorn, coriander, fennel pollen, salt)
+- honey glaze (black sesame, garlic, maple sugar, green peppercorn, coriander, fennel pollen, salt) (can't omit)
 
 ## mary's chicken
 menu: garleek stuffed cabbage, poached chicken, rice broth, matsutake
