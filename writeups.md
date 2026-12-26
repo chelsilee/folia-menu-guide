@@ -89,7 +89,6 @@ menu: puntarelle, nettles, fennel pollen, coriander
 - puntarelle
 - nettles
 - fennel pollen
-- coriander
 - duck
 - honey glaze (black sesame, garlic, maple sugar, green peppercorn, coriander, fennel pollen, salt)
 
