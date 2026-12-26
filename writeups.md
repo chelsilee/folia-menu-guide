@@ -103,7 +103,7 @@ also: allium
 menu: dungeness crab stuffed onion, dirty rice, bacon
 - dungeness crab stuffed onion
 - dirty rice (short grain rice, freekah) [gluten]
-- bacon marmalade (ginger, garlic, celery, shellfish, chili
+- bacon marmalade (ginger, garlic, celery, shellfish, chilis)
 
 ## heirloom cauliflower
 menu: spiced pepitas, crispy shallot, honey nut squash
