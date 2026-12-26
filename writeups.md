@@ -45,7 +45,7 @@ menu: nduja, almond, pickled fresno, whipped honeycomb, delfino cilantro
 - whipped honeycomb (can omit)
 - parsley (can omit)
 - cilantro (can omit)
-also: brassica, gluten (shared fryer, cross-contact) (can't omit)
+also: brassica
 
 ## ahi tuna crisp
 menu: calabrian chili, olive, mustard greens, coppa, oregano
