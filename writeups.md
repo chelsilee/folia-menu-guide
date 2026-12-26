@@ -94,7 +94,7 @@ menu: puntarelle, nettles, fennel pollen, coriander
 ## mary's chicken
 menu: badger flame beets, potato chips
 - badger flame beets
-- potato chips
+- potato chips [gluten cross-contaminaiton]
 - chicken (thigh and breast, grilled skin-on) (can't omit)
 - chicken jus
 
