@@ -88,7 +88,6 @@ note: The pasta dough is semolina, egg and turmeric. It can be made gluten free 
 menu: puntarelle, nettles, fennel pollen, coriander
 - puntarelle
 - nettles
-- fennel pollen
 - duck
 - honey glaze (black sesame, garlic, maple sugar, green peppercorn, coriander, fennel pollen, salt)
 
