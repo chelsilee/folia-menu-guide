@@ -92,16 +92,10 @@ menu: puntarelle, nettles, fennel pollen, coriander
 - honey glaze (black sesame, garlic, maple sugar, green peppercorn, coriander, fennel pollen, salt) (can't omit)
 
 ## mary's chicken
-menu: garleek stuffed cabbage, poached chicken, rice broth, matsutake
-- chicken
-- chicken jus
-- cabbage
-- freekeh (can omit)
-- short grain rice
-- onion
-- garlic
-- matsutake
-note: The chef doesn't recommend making it gluten free, but it can be done.
+menu: badger flame beets, potato chips
+- badger flame beets
+- potato chips
+- grilled
 
 ## black cod
 menu: sea island rice peas, bacon marmalade, swiss chard
