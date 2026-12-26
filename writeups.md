@@ -212,7 +212,7 @@ menu: melted onion, citrus, jowl
 ## grilled shrimp
 say: four
 menu: aioli, delfino, lemon
-- sweet chili aioli [nightshade]
+- sweet chili aioli [nightshade, a]
 - delfino cilantro
 - lemon
 - butterflied whole shrimp (can't omit)
