@@ -61,7 +61,7 @@ menu: calabrian chili, olive, mustard greens, coppa, oregano
 - lavash (can't omit)
 
 ## artisanal cheeses
-say: Four selections from Jasper Hill Creamery, crisp lavash, Sonoma honey. Today's selections are: Harbison - bloomy rind
+say: Four selections from Jasper Hill Creamery, crisp lavash, Sonoma honey. Today's selections are: Harbison - bloomy rind Cabot
 menu: four selections, crisp lavash, sonoma honey
 - cheese (four selections) (can't omit)
 - honeycomb (can omit)
