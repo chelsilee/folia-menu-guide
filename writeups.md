@@ -156,7 +156,7 @@ also: allium, gluten (shared fryer, not for celiac guests) (can't omit)
 say: Herbs, dijon vinaigrette
 menu: herbs, dijon vinaigrette
 - lettuce
-- meyer lemon vinaigrette
+- meyer lemon and dijon vinaigrette
 - Haas avocado mousse
 also: dairy, egg, allium
 check: The ingredients say meyer lemon vinaigrette but the menu says dijon vinaigrette.
