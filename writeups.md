@@ -210,7 +210,7 @@ menu: melted onion, citrus, jowl
 - grilled chicories (can't omit)
 
 ## grilled shrimp
-say: butterflied head-on shrimp
+say: butterflied head-on shrimp, topped with
 menu: aioli, delfino, lemon
 - sweet chili aioli [nightshade, allium, egg]
 - delfino cilantro
