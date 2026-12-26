@@ -234,5 +234,5 @@ menu: bay scallop, bay leaf, B&B brown butter sauce, garleek
 ## lamb saddle
 menu: ricotta caramelle pasta, kohlrabi, mint
 - ricotta caramelle pasta (topped with pine nuts)
-- kohlrabi
+- kohlrabi and mint roll
 - mint
