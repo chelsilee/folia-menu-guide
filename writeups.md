@@ -197,6 +197,6 @@ menu: maitake, porcini, black truffle, cured yolk
 - black truffle
 - shoyu cured yolk (can omit) [soy]
 - mushroom broth
-- sherry
+- sherry (can't omit)
 - black pepper
 - olive oil
