@@ -96,6 +96,7 @@ menu: badger flame beets, potato chips
 - badger flame beets
 - potato chips
 - chicken (thigh and breast, grilled skin-on) (can't omit)
+- chicken jus
 
 ## black cod
 menu: sea island rice peas, bacon marmalade, swiss chard
