@@ -213,6 +213,6 @@ menu: melted onion, citrus, jowl
 say: four
 menu: aioli, delfino, lemon
 - aioli
-- delfino
+- delfino cilantro
 - lemon
 - butterflied whole shrimp
