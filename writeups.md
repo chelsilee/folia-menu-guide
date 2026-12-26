@@ -33,6 +33,7 @@ also: nightshade (can't omit), soy (can't omit), gluten (can't omit)
 
 ## fried brussels sprouts
 menu: nduja, almond, pickled fresno, whipped honeycomb, delfino cilantro
+### fried
 - brussels sprouts (can't omit)
 - nduja (can omit)
 - almond (can omit)
