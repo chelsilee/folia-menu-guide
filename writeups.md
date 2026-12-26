@@ -110,7 +110,7 @@ menu: dungeness crab stuffed onion, dirty rice, bacon
 menu: spiced pepitas, crispy shallot, honey nut squash
 - spiced pepitas
 - crispy shallot
-- honey nut squash
+- honey nut squash puree
 also: gluten (can omit), nightshade (can omit), soy
 
 ## painted hills porterhouse
