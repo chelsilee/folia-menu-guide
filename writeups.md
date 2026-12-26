@@ -204,7 +204,7 @@ menu: maitake, porcini, black truffle, cured yolk
 ## grilled chicory salad
 menu: melted onion, citrus, jowl
 - citrus (melogold, oro blanco, grapefruit)
-- crispy pork jowl
+- crispy pork jowl (can omit)
 - shallots
 - garlic
 - grilled chicories (can't omit)
