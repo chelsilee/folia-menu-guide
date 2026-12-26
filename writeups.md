@@ -85,13 +85,12 @@ menu: braised beef, cacio e pepe cream
 note: The pasta dough is semolina, egg and turmeric. It can be made gluten free (the pasta is swapped).
 
 ## honey roasted duck breast
-menu: meyer lemon, muhammara
-- duck breast [poultry]
-- meyer lemon
-- kumquats
-- red endive
-- muhammara: charred pepper, walnut, garlic confit, pomegranate molasses, sherry vinegar, olive oil, white pepper, liquid shio koji
-check: This was written up for the roast squab that used to be here. The garnish and muhammara probably carry over; confirm the duck.
+menu: puntarelle, nettles, fennel pollen, coriander
+- puntarelle
+- nettles
+- fennel pollen
+- coriander
+- duck
 
 ## mary's chicken
 menu: garleek stuffed cabbage, poached chicken, rice broth, matsutake
