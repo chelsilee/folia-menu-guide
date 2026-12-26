@@ -29,7 +29,7 @@ menu: pickled cumin fennel butter, scallion, lemon
 - pickled cumin fennel butter
 - scallion
 - lemon
-also: nightshade, soy, gluten
+also: nightshade (can't omit), soy, gluten
 check: There are two allergen lists for the grilled oysters. The other version is nightshade, allium, beef and sumac/cashew family (nut). Confirm with the kitchen.
 
 ## fried brussels sprouts
