@@ -190,3 +190,11 @@ menu: dark chocolate, citrus
 menu: crisp lavash
 - crisp lavash (can omit)
 - prosciutto (can't omit) [nitrite]
+
+## mushroom
+menu: maitake, porcini, black truffle, cured yolk
+### steamed
+- maitake
+- porcini
+- black truffle
+- cured yolk
