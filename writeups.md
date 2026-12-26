@@ -218,4 +218,4 @@ menu: spruce honey, citrus gelée & fire roasted citrus
 - spruce honey
 - citrus gelée
 - fire roasted citrus
-also: dairy (can't omit), egg
+also: dairy (can't omit), egg (can't omit)
