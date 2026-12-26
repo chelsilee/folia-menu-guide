@@ -196,4 +196,4 @@ menu: maitake, porcini, black truffle, cured yolk
 - steamed maitake and porcini mushrooms (can't omit)
 - black truffle
 - cured yolk
-- mushroom broth [sherry]
+- mushroom broth [sherry, black pepper, olive oil]
