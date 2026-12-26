@@ -141,7 +141,6 @@ menu: ricotta, spiny lobster, bisque
 - raviole pasta (ricotta filled) (can't omit)
 - spiny lobster (poached in butter and lobster broth) (can't omit)
 - mushroom and lobster bisque [cream]
-- mushroom powder (in the sauce)
 also: nightshade, allium
 
 ## fries & aioli
