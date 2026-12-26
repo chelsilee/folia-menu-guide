@@ -66,7 +66,7 @@ menu: four selections, crisp lavash, sonoma honey
 - cheese (four selections) (can't omit)
 - honeycomb (can omit)
 - lavash crackers (can omit)
-note: Jasper Hill Farms is one of the most decorated artisan cheese makers in the US. They age everything in their underground climate controlled vaults
+note: Jasper Hill Farms is one of the most decorated artisan cheese makers in the US. They age everything in their underground climate controlled vaults.
 
 ## mussel radiatore
 menu: salt spring mussels, spicy peanut curry, fried potato
