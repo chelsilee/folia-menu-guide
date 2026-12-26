@@ -235,4 +235,4 @@ menu: bay scallop, bay leaf, B&B brown butter sauce, garleek
 menu: ricotta caramelle pasta, kohlrabi, mint
 - ricotta caramelle pasta (topped with pine nuts)
 - kohlrabi and mint roll
-- lamb jus (lam
+- lamb jus (lamb fat and bones, allium)
