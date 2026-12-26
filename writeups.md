@@ -95,7 +95,7 @@ menu: puntarelle, nettles, fennel pollen, coriander
 menu: badger flame beets, potato chips
 - badger flame beets
 - potato chips
-- grilled thigh and breast
+- chicken (thigh and breast
 
 ## black cod
 menu: sea island rice peas, bacon marmalade, swiss chard
