@@ -102,7 +102,7 @@ also: allium
 ## black cod
 menu: dungeness crab stuffed onion, dirty rice, bacon
 - dungeness crab stuffed onion
-- dirty rice
+- dirty rice (short grain rice, freekah
 - bacon marmalade
 
 ## heirloom cauliflower
