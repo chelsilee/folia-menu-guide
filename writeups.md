@@ -87,7 +87,7 @@ note: The pasta dough is semolina, egg and turmeric. It can be made gluten free 
 ## honey roasted duck breast
 menu: puntarelle, nettles, fennel pollen, coriander
 - puntarelle
-- nettles
+- nettle puree
 - duck
 - honey glaze (black sesame, garlic, maple sugar, green peppercorn, coriander, fennel pollen, salt)
 
