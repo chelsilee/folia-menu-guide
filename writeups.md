@@ -217,3 +217,9 @@ menu: spruce honey, citrus gelée & fire roasted citrus
 - citrus gelée
 - fire roasted citrus
 also: dairy (can't omit), egg (can't omit)
+
+## 28 oz. ribeye
+menu: steak fries, béarnaise, roasted garlic
+- steak fries
+- béarnaise
+- roasted garlic
