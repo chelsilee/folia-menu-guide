@@ -74,7 +74,6 @@ menu: salt spring mussels, spicy peanut curry, fried potato
 - spicy peanut curry (korean red pepper, coconut, ginger, lemon, shallot, garlic, fish sauce) (can't omit)
 - fried potato
 - radiatore pasta (semolina, egg)
-also: allium, fish
 note: Can be made gluten free.
 
 ## campanelle beef ragu
