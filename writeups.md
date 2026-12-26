@@ -73,6 +73,7 @@ menu: salt spring mussels, spicy peanut curry, fried potato
 - salt spring mussels (can't omit)
 - spicy peanut curry (korean red pepper, coconut, ginger, lemon, shallot, garlic, fish sauce) (can't omit)
 - fried potato
+- radiatore pasta (semolina, egg)
 also: allium, fish
 note: Can be made gluten free.
 
