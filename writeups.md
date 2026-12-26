@@ -226,7 +226,7 @@ menu: steak fries, béarnaise, roasted garlic
 
 ## filet mignon
 menu: bay scallop, bay leaf, B&B brown butter sauce, garleek
-- bay scallop
+- bay scallop (can omit)
 - bay leaf
 - brown butter sauce (brandy, benedictine, cream)
 - garleek
