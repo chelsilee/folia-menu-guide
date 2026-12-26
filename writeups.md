@@ -91,6 +91,7 @@ menu: puntarelle, nettles, fennel pollen, coriander
 - fennel pollen
 - coriander
 - duck
+- honey glaze
 
 ## mary's chicken
 menu: garleek stuffed cabbage, poached chicken, rice broth, matsutake
