@@ -223,3 +223,10 @@ menu: steak fries, béarnaise, roasted garlic
 - steak fries
 - béarnaise (brown butter, white wine, tarragon)
 - roasted garlic
+
+## filet mignon
+menu: bay scallop, bay leaf, B&B brown butter sauce, garleek
+- bay scallop
+- bay leaf
+- B brown butter sauce
+- garleek
