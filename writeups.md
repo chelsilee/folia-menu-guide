@@ -41,7 +41,7 @@ menu: nduja, almond, pickled fresno, whipped honeycomb, delfino cilantro
 - fish sauce (can omit)
 - sherry (can't omit)
 - shallots (can't omit)
-- honeycomb (can omit)
+- whipped honeycomb (can omit)
 - parsley (can omit)
 - cilantro (can omit)
 also: brassica, gluten (shared fryer, cross-contact) (can't omit)
