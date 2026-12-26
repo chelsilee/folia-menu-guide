@@ -212,3 +212,10 @@ menu: aioli, delfino, lemon
 - delfino cilantro
 - lemon
 - butterflied whole shrimp (can't omit)
+
+## seasonal panna cotta
+menu: spruce honey, citrus gelée & fire roasted citrus
+- spruce honey
+- citrus gelée
+- fire roasted citrus
+also: dairy
