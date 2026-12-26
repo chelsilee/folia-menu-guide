@@ -200,3 +200,9 @@ menu: maitake, porcini, black truffle, cured yolk
 - sherry (can't omit)
 - black pepper
 - olive oil
+
+## grilled chicory salad
+menu: melted onion, citrus, jowl
+- melted onion
+- citrus
+- crispy pork jowl
