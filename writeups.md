@@ -230,3 +230,9 @@ menu: bay scallop, bay leaf, B&B brown butter sauce, garleek
 - bay leaf
 - brown butter sauce (brandy, benedictine, cream)
 - garleek
+
+## lamb saddle
+menu: ricotta caramelle pasta, kohlrabi, mint
+- ricotta caramelle pasta (topped with pine nuts)
+- kohlrabi
+- mint
