@@ -228,5 +228,5 @@ menu: steak fries, béarnaise, roasted garlic
 menu: bay scallop, bay leaf, B&B brown butter sauce, garleek
 - bay scallop
 - bay leaf
-- brown butter sauce (brandy, benedictine, cream
+- brown butter sauce (brandy, benedictine, cream)
 - garleek
