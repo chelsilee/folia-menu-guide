@@ -159,7 +159,6 @@ menu: herbs, dijon vinaigrette
 - meyer lemon and dijon vinaigrette
 - Haas avocado mousse
 also: dairy, egg, allium
-check: The ingredients say meyer lemon vinaigrette but the menu says dijon vinaigrette.
 
 ## banana tarte tatin
 say: Banana tarte tatin with almond crumble, buttermilk ice cream, almond pecan maple butter, banana caramel drizzle
