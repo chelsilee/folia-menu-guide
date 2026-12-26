@@ -25,7 +25,7 @@ also: allium
 
 ## hog island oysters (6 pc) — grilled
 menu: pickled cumin fennel butter, scallion, lemon
-- oysters
+- oysters (can't omit)
 - pickled cumin fennel butter
 - scallion
 - lemon
