@@ -111,7 +111,7 @@ menu: spiced pepitas, crispy shallot, honey nut squash
 - spiced pepitas
 - crispy shallot
 - honey nut squash
-also: gluten (can omit), nightshade, soy
+also: gluten (can omit), nightshade (can omit), soy
 
 ## painted hills porterhouse
 say: Oak-charred over live fire, basted, sea salt
