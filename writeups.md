@@ -215,4 +215,4 @@ menu: aioli, delfino, lemon
 - sweet chili aioli
 - delfino cilantro
 - lemon
-- butterflied whole shrimp
+- butterflied whole shrimp (can't omit)
