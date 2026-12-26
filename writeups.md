@@ -208,3 +208,10 @@ menu: melted onion, citrus, jowl
 - shallots
 - garlic
 - grilled chicories (can't omit)
+
+## grilled shrimp
+say: four
+menu: aioli, delfino, lemon
+- aioli
+- delfino
+- lemon
