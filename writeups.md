@@ -100,9 +100,10 @@ menu: badger flame beets, potato chips
 also: allium
 
 ## black cod
-menu: sea island rice peas, bacon marmalade, swiss chard
-also: fish, pork, allium
-note: Ingredients haven't been written up.
+menu: dungeness crab stuffed onion, dirty rice, bacon
+- dungeness crab stuffed onion
+- dirty rice
+- bacon marmalade
 
 ## heirloom cauliflower
 menu: spiced pepitas, crispy shallot, honey nut squash
