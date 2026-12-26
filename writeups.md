@@ -215,3 +215,4 @@ menu: aioli, delfino, lemon
 - aioli
 - delfino
 - lemon
+- butterflied whole shrimp
