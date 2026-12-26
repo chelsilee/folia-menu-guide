@@ -64,10 +64,10 @@
      "b": 0
     },
     {
-     "name": "escarole soup",
+     "name": "french onion soup",
      "price": "",
      "lines": [
-      "spiced pork and veal meatballs, smoked pork broth, rice peas, pecorino"
+      "gruyere cheese, sourdough croutons, benton's bacon"
      ],
      "b": 0
     }
@@ -85,10 +85,10 @@
      "b": 0
     },
     {
-     "name": "roasted ham",
+     "name": "beef wellington",
      "price": "",
      "lines": [
-      "pineapple glaze, braised & glazed kohlrabi, kohlrabi slaw"
+      "classic, creamed spigarello"
      ],
      "b": 0
     }
@@ -106,10 +106,10 @@
      "b": 0
     },
     {
-     "name": "almond torte",
+     "name": "citrus posset",
      "price": "",
      "lines": [
-      "preserved raspberry"
+      "lavender shortbread crumble"
      ],
      "b": 0
     }
@@ -120,8 +120,8 @@
  "mapSource": "",
  "notes": [
   "NEIGHBOR NIGHT NORTH",
-  "WEDNESDAY, DECEMBER 23"
+  "WEDNESDAY, DECEMBER 30"
  ],
- "checkedAt": "2026-12-26T18:29:09.893Z",
- "changedAt": "2026-12-24T00:02:28.574Z"
+ "checkedAt": "2026-12-26T18:30:26.887Z",
+ "changedAt": "2026-12-26T18:30:26.887Z"
 }
