@@ -207,3 +207,4 @@ menu: melted onion, citrus, jowl
 - crispy pork jowl
 - shallots
 - garlic
+- grilled chicory
