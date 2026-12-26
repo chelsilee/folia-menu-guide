@@ -103,7 +103,7 @@ also: allium
 menu: dungeness crab stuffed onion, dirty rice, bacon
 - dungeness crab stuffed onion
 - dirty rice (short grain rice, freekah) (can't omit) [gluten]
-- bacon marmalade (ginger, garlic, celery, shellfish, chilis) (can omit) [nightshade]
+- bacon marmalade (ginger, garlic, celery, shellfish, chilis) [nightshade]
 - black cod from Fisherman Joe (can't omit)
 
 ## heirloom cauliflower
