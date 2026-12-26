@@ -138,7 +138,7 @@ note: The aioli is made with raw, unpasteurized egg yolks, so it's not for pregn
 ## raviole du dauphiné
 say: Raviole du Dauphiné
 menu: ricotta, spiny lobster, bisque
-- raviole pasta (can't omit)
+- raviole pasta (ricotta filled) (can't omit)
 - ricotta
 - spiny lobster
 - bisque
